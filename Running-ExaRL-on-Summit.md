@@ -1,4 +1,5 @@
-**Computing Environment Intructions**
+## **Computing Environment Instructions for Summit**
+
 
 module purge
 module load cuda/10.1.168
