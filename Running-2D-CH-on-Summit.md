@@ -6,7 +6,7 @@ module load boost \
 module load cuda 
 
 # Conda install
-conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas \
+conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas 
 
 # install PyTorch and mpi4py
 
@@ -25,5 +25,5 @@ cmake -DCMAKE_C_FLAGS="${cflags}" \
       -DCMAKE_CXX_COMPILER=${cxx} \
       -DCMAKE_C_COMPILER=${cc} \
       -DCMAKE_INSTALL_PREFIX=${PWD}/../install \
-      ..
+      .. \
 make
