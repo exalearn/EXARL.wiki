@@ -8,13 +8,13 @@ module load cuda
 # Conda install
 conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas 
 
-# install PyTorch and mpi4py
+# Install PyTorch and mpi4py
 
 # Build 
 
 cd [/PATH/TO]/cahnhilliard_2d/cpp \
 mkdir build/ \
-cd build/  \
+cd build/  
 
 cc=gcc \
 cxx=g++ \
