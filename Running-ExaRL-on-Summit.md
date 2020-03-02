@@ -18,11 +18,11 @@ cd .. \
 git clone https://github.com/openai/gym.git \
 cd gym \
 vi setup.py ==> delete everything about opencv-python (2 places) \
-pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit \
+pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 ​\
 cd ../ExaRL \
 vi setup.py ==> delete gym (otherwise the unedited gym version will be pulled …)(could skip) \
-pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit \
+pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 ​\
 export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
-pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit
+pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
