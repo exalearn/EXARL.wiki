@@ -25,4 +25,4 @@ vi setup.py ==> delete gym (otherwise the unedited gym version will be pulled â€
 pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit \
 â€‹\
 export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
-pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit \
+pip install -e ./ --prefix /ccs/home/<user>/.conda/envs/exarl_summit
