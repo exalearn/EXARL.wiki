@@ -29,14 +29,17 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
 ### running a job
 1. Get an interactive allocation (using "gpumps" option is important \ 
-when multiple processes are used): \
+when multiple processes and GPUs are involved): \
 bsub -Is -alloc_flags "gpumps" -P ast153 -nnodes 1 -W 2:00 $SHELL \
 
 2. Set environment, for example, after activating the conda environment, \
 I set the two variables (additionally, you may also have to set PYTHONPATH again): \
 conda activate exarl_summit \
 export OMP_NUM_THREADS=1 \
-export CUDA_SET_DEVICES=0 (single GPU is used at present) \
+export CUDA_VISIBLE_DEVICES=0 (single GPU is used at present) \
+If you want to use CPU for training, don't set CUDA_VISIBLE_DEVICES and pass \
+--gpu_per_rs as 0 in the following jsrun command (to avoid incurring any GPU \
+startup overhead if GPU is not used). \
 
 3. Run the job after getting an allocation: \
 ​\
@@ -44,7 +47,8 @@ jsrun --nrs 1 --tasks_per_rs 32 --cpu_per_rs 32 --gpu_per_rs 1 --rs_per_host 1 -
 ​\
 Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov \
 If the GPU is used, then after your job completes, there will be some messages \
-like the following: \
+from TensorFlow (assuming device logging is enabled when TF is configured), like the \
+following (note the "GPU:0", in case CPU is used, it would be "CPU:0"): \
 
 ​\
 ...
@@ -60,4 +64,9 @@ Placeholder_5: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html
 
 ### Known issues
-1. The Python logging module can cause heavy slowdowns due to I/O overhead.
+1. The Python logging module can cause heavy slowdowns due to I/O overhead. \
+
+2. [[[Needs confirmation]]] When exclusively using CPU(s) for training, you may not be able \
+to assign all possible processor threads of a node (for e.g., an IBM AC922 node in Summit has \
+42 cores over two sockets, and each core can have up to 4 active threads) to MPI, as \
+the underlying Keras platform may use multiprocessing module to spawn extra threads. 
