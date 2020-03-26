@@ -39,7 +39,7 @@ export OMP_NUM_THREADS=1 \
 export CUDA_VISIBLE_DEVICES=0 (single GPU is used at present) \
 If you want to use CPU for training, don't set CUDA_VISIBLE_DEVICES and pass \
 --gpu_per_rs as 0 in the following jsrun command (to avoid incurring any GPU \
-startup overhead if GPU is not used). \
+startup overhead if GPU is not used).
 
 3. Run the job after getting an allocation: \
 ​\
@@ -50,7 +50,6 @@ If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
 following (note the "GPU:0", in case CPU is used, it would be "CPU:0"): \
 
-​\
 ...
 Placeholder: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Placeholder_1: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
