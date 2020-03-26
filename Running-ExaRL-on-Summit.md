@@ -34,9 +34,9 @@ when multiple processes and GPUs are involved): \
 
 2. Set environment, for example, after activating the conda environment, \
 I set the two variables (additionally, you may also have to set PYTHONPATH again): \
-`conda activate exarl_summit
-export OMP_NUM_THREADS=1
-export CUDA_VISIBLE_DEVICES=0 (single GPU is used at present)` \
+`conda activate exarl_summit`
+`export OMP_NUM_THREADS=1`
+`export CUDA_VISIBLE_DEVICES=0 (single GPU is used at present)` \
 If you want to use CPU for training, don't set CUDA_VISIBLE_DEVICES and pass \
 `--gpu_per_rs` as 0 in the following jsrun command (to avoid incurring any GPU \
 startup overhead if GPU is not used).
@@ -47,7 +47,7 @@ startup overhead if GPU is not used).
 Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov \
 If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
-following (note the "GPU:0", in case CPU is used, it would be "CPU:0"): \
+following (note the "GPU:0", in case CPU is used, it would be "CPU:0"):
 
 `...
 Placeholder: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
@@ -57,7 +57,6 @@ Placeholder_3: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Placeholder_4: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Placeholder_5: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 ...`
-​\
 
 Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html
 
