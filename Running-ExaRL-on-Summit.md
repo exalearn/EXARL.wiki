@@ -42,9 +42,8 @@ If you want to use CPU for training, don't set CUDA_VISIBLE_DEVICES and pass \
 startup overhead if GPU is not used).
 
 3. Run the job after getting an allocation: \
-​\
-jsrun --nrs 1 --tasks_per_rs 32 --cpu_per_rs 32 --gpu_per_rs 1 --rs_per_host 1 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>
-​\
+​`jsrun --nrs 1 --tasks_per_rs 32 --cpu_per_rs 32 --gpu_per_rs 1 --rs_per_host 1 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>`
+​
 Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov \
 If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
@@ -63,7 +62,7 @@ Placeholder_5: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html
 
 ### Known issues
-1. The Python logging module can cause heavy slowdowns due to I/O overhead. \
+1. The Python logging module can cause heavy slowdowns due to I/O overhead.
 
 2. [[[Needs confirmation]]] When exclusively using CPU(s) for training, you may not be able \
 to assign all possible processor threads of a node (for e.g., an IBM AC922 node in Summit has \
