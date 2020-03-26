@@ -1,4 +1,5 @@
 ## Computing Environment Instructions for Summit
+## TODO: Try to create a conda environment in /ccs/proj/ast153/ExaLearn and install the dependencies, so that people can activate that from a common location.
 
 ### module loading
 module purge \
