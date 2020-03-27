@@ -12,7 +12,7 @@ conda create --name exarl_summit --clone ibm-wml-ce-1.6.2-0 \
 conda activate exarl_summit 
 
 ### install python libraries (can be moved into setup?)
-python -m pip install mpi4py plotly
+python -m pip install plotly
 
 ### customize gym library for Summit
 cd .. \
