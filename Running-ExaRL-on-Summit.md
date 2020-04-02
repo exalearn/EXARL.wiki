@@ -8,7 +8,7 @@ module load gcc/.8.1.1-cuda10 spectrum-mpi \
 module load ibm-wml-ce 
 
 ### clone the IBM CE environment
-conda create --name exarl_summit --clone ibm-wml-ce-1.6.2-0 \
+conda create --name exarl_summit --clone ibm-wml-ce-1.7.0-1 \
 (NB: Please use the default version of ibm-wml-ce-<version>, check \
 `module avail ibm-wml-ce`)
 conda activate exarl_summit 
