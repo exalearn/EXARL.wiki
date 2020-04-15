@@ -47,7 +47,8 @@ startup overhead if GPU is not used).
 3. Run the job after getting an allocation: \
 ​`jsrun --nrs 1 --tasks_per_rs 32 --cpu_per_rs 32 --gpu_per_rs 1 --rs_per_host 1 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>`
 ​
-Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov \
+Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov
+or use https://jobstepviewer.olcf.ornl.gov \
 If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
 following (note the `GPU:0`, in case CPU is used, it would be `CPU:0`):
