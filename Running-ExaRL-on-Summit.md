@@ -42,7 +42,7 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
-### running a job
+## running a job
 1. Get an interactive allocation (using "gpumps" option is important \ 
 when multiple processes and GPUs are involved): \
 `bsub -Is -alloc_flags "gpumps" -P ast153 -nnodes 1 -W 2:00 $SHELL`
