@@ -8,7 +8,7 @@
 ### If you have already cloned the environment, activate it
 `conda activate exarl_summit` \
 \
-Now you should have the basic dependencies installed to run EXARL. 
+Now, you should have the basic dependencies installed to run EXARL. 
 If you need to install additional dependencies, install them in your local copy of the environment. \
 [[Please do not modify the shared environment unless you exactly know what you are doing!]]
 
