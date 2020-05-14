@@ -1,1 +1,3 @@
-![](https://drive.google.com/file/d/1guoy8cNI9DJvfstKf-0LP_GutkUtiMBt/view?usp=sharing)
+[Developer Workflow](https://docs.google.com/drawings/d/16Rb24uh5kJqZM9CPOgir_LMQ5_TAoUZz4EESQIaDAGQ/edit)
+
+[Git Workflow](https://docs.google.com/drawings/d/1JCjgI_AhSLhXVmNq_PJX0oWtUNX8ofih-UUIB8eRjiU/edit)
