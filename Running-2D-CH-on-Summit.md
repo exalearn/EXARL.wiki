@@ -10,7 +10,7 @@ conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas
 
 # Install PyTorch and mpi4py
 
-# Please read README file to understand how to use ch and image_struct
+# Please read Software Requirement of README file to understand how to use ch and image_struct
 
 https://github.com/exalearn/online_rl_ch
 
