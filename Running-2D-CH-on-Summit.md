@@ -15,7 +15,7 @@ conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas
 Please read Software Requirement of README file (https://github.com/exalearn/online_rl_ch#software-requirement)
 to understand how to use ch and image_struct
 
-### docker branch for image_structure, and docker-devel branch for cahnhilliard_2d
+- docker branch for image_structure, and docker-devel branch for cahnhilliard_2d
 
 # Build 
 
