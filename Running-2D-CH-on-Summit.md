@@ -13,7 +13,7 @@ conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas
 # How to use CH and image_struct repositories 
 
 Please read Software Requirement of README file (https://github.com/exalearn/online_rl_ch#software-requirement)
-at the following repository to understand how to use ch and image_struct
+to understand how to use ch and image_struct
 
 # Build 
 
