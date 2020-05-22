@@ -14,4 +14,14 @@ For consistency you should install the following config file in `~/.config/pep8`
     statistics = True
     max-line-length = 99
 
+Then you can preview the changes to a code via: 
+
+`autopep8 --diff <filename>`
+
+If you are happy with the proposed changes, you can actually enforce them with:
+
+`autopep8 --in-place <filename>`
+
+
+
 
