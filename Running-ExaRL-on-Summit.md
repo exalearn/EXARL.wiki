@@ -51,13 +51,11 @@ when multiple processes and GPUs are involved): \
 I set the two variables (additionally, you may also have to set PYTHONPATH again): \
 `conda activate exarl_summit`\
 `export OMP_NUM_THREADS=1`\
-`export CUDA_VISIBLE_DEVICES=0 (single GPU is used at present)` \
-If you want to use CPU for training, don't set CUDA_VISIBLE_DEVICES and pass \
-`--gpu_per_rs` as 0 in the following jsrun command (to avoid incurring any GPU \
-startup overhead if GPU is not used).
+Do not set CUDA_VISIBLE_DEVICES, but use the jobs script below with multiple resource sets.
+
 
 3. Run the job after getting an allocation: \
-​`jsrun --nrs 1 --tasks_per_rs 32 --cpu_per_rs 32 --gpu_per_rs 1 --rs_per_host 1 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>`
+`jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>`
 ​
 Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov
 or use https://jobstepviewer.olcf.ornl.gov \
