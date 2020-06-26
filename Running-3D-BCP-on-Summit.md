@@ -1,4 +1,6 @@
-1. To setup the proper conda environment for ExaRL, follow the instructions on [Running ExaRL on Summit](https://github.com/exalearn/ExaRL/wiki/Running-ExaRL-on-Summit) 
+1. To setup the proper conda environment for ExaRL, follow the instructions on [Running ExaRL on Summit](https://github.com/exalearn/ExaRL/wiki/Running-ExaRL-on-Summit) <br/>
+   >`source /ccs/proj/ast153/ExaLearn/set_summit_env.sh`<br/>
+   >`conda activate exarl_summit`<br/>
 
 2. Clone the ExaRL repo with the submodules:<br/>
    >`git clone --recursive https://github.com/exalearn/ExaRL.git`
