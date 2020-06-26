@@ -1,0 +1,25 @@
+1. To setup the proper conda environment for ExaRL, follow the instructions on [Running ExaRL on Summit](https://github.com/exalearn/ExaRL/wiki/Running-ExaRL-on-Summit) 
+
+2. Clone the ExaRL repo with the submodules:<br/>
+   >`git clone --recursive https://github.com/exalearn/ExaRL.git`
+
+   If you already have the ExaRL repo and need to update the submodules, please use:<br/>
+   >`cd ExaRL`<br/>
+   >`git submodule update --init --recursive`
+
+3. Compile the TDLG simulator:<br/>
+   >`vi ./envs/env_vault/LibTDLG/TDLG_GPU/Makefile`<br/>
+
+   make sure the following two settings are used:<br/>
+   >`LFLAGS = -lm -L/usr/local/cuda/lib64 -lcudart -lcuda`<br/>
+   >`CUDA_FLAGS = -arch=sm_70`
+   
+   Save the above Makefile settings and compile:<br/>
+   >`cd ./envs/env_vault/LibTDLG/TDLG_GPU/`<br/>
+   >`make`
+   
+   detailed inutructuction could be found [here](https://github.com/exalearn/LibTDLG/tree/06c1e7428c65e2332f46a91bc7fbf78b8655e937)
+
+4. Try a testing run:<br/>
+   >`cd ../../../../`<br/>
+   >`python driver/driver_example.py  --env 'ExaLearnBlockCoPolymerTDLG-v0' --n_episodes 10`
