@@ -12,8 +12,8 @@
 3. Compile the TDLG simulator:<br/>
    >`vi ./envs/env_vault/LibTDLG/TDLG_GPU/Makefile`<br/>
 
-   make sure the following two settings are used:<br/>
-   >`LFLAGS = -lm -L/usr/local/cuda/lib64 -lcudart -lcuda`<br/>
+   make sure the following two settings are used. change the cuda version according in LFLAGS setting:<br/>
+   >`LFLAGS = -lm -L/sw/summit/cuda/10.1.243/lib64 -lcudart -lcuda`<br/>
    >`CUDA_FLAGS = -arch=sm_70`
    
    Save the above Makefile settings and compile:<br/>
