@@ -21,8 +21,13 @@
    >`make`
 
    In case you want to build the CPU version of LibTDLG, you may need to remove `-lgomp` from the `./envs/env_vault/LibTDLG/TDLG_CPU/Makefile`.
-   Detailed instructuction could be found [here](https://github.com/exalearn/LibTDLG/tree/06c1e7428c65e2332f46a91bc7fbf78b8655e937)
 
-4. Try a testing run:<br/>
+   Detailed instruction could be found [here](https://github.com/exalearn/LibTDLG/tree/06c1e7428c65e2332f46a91bc7fbf78b8655e937)
+
+4. Update the TDLG configuration:<br/>
+   > `vim ./envs/env_vault/env_cfg/ExaLearnBlockCoPolymerTDLG-v3.json` <br/>
+   Modify `app_core` to either "cpu" (in that case, you may update the `app_threads` value accordingly) or "gpu".
+
+5. Try a testing run:<br/>
    >`cd ../../../../`<br/>
    >`python driver/driver_example.py  --env 'ExaLearnBlockCoPolymerTDLG-v0' --n_episodes 10`
