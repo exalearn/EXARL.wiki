@@ -20,8 +20,6 @@
    >`cd ./envs/env_vault/LibTDLG/TDLG_GPU/`<br/>
    >`make`
 
-   In case you want to build the CPU version of LibTDLG, you may need to remove `-lgomp` from the `./envs/env_vault/LibTDLG/TDLG_CPU/Makefile`.
-
    Detailed instruction could be found [here](https://github.com/exalearn/LibTDLG/tree/06c1e7428c65e2332f46a91bc7fbf78b8655e937)
 
 4. Update the TDLG configuration:<br/>
