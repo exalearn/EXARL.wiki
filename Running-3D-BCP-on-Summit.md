@@ -10,6 +10,17 @@
    >`git submodule update --init --recursive`
 
 3. Compile the TDLG simulator:<br/>
+   CPU version:
+   >`vi ./envs/env_vault/LibTDLG/TDLG_CPU/Makefile`<br/>
+
+   Make sure the following setting is used. Explicitly point the linker to use the system libgopenmp.so.1 (`module list` will show you the specific version) in CFLAGS setting:<br/>
+   >`CFLAGS = -std=c++17 -I./ -DPREC_FP32 -DOMP -fopenmp -fvisibility=default -O2 -Wl,-rpath,/sw/summit/gcc/8.1.1-cuda10.1.168/lib64/`<br/>
+
+   Save the above Makefile settings and compile:<br/>
+   >`cd ./envs/env_vault/LibTDLG/TDLG_CPU/`<br/>
+   >`make`
+
+   GPU version:
    >`vi ./envs/env_vault/LibTDLG/TDLG_GPU/Makefile`<br/>
 
    make sure the following two settings are used. change the cuda version (`module list` will show you the specific version) according in LFLAGS setting:<br/>
