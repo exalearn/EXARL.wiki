@@ -41,4 +41,22 @@
 
 ### 5. Try a testing run:<br/>
    >`cd ../../../../`<br/>
-   >`python driver/driver_example.py  --env 'ExaLearnBlockCoPolymerTDLG-v0' --n_episodes 10`
+   >`python driver/test_tdlg_v3.py`
+
+### 6. For job submission:<br/>
+    #!/bin/bash
+    #BSUB -P <project>
+    #BSUB -W 02:00
+    #BSUB -nnodes 16
+    #BSUB -J ExaBCP_TDLG
+    #BSUB -o ExaBCP_TDLG.%J
+    #BSUB -e ExaBCP_TDLG.%J
+
+    source /ccs/proj/ast153/ExaLearn/set_summit_env.sh
+    conda activate exarl_summit
+
+    export OMP_NUM_THREADS=7
+    export OMP_PLACES=cores
+    export OMP_PROC_BIND=close
+
+    jsrun --nrs 96 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python ./driver/driver_example.py --output_dir '/gpfs/alpine/ast153/scratch/saghosh/exp-r16/' --env 'ExaLearnBlockCoPolymerTDLG-v3' --agent 'DQN-LSTM-v0' --n_episodes '500' --n_steps '10' --run_type 'static-omp'
