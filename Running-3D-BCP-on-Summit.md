@@ -38,12 +38,15 @@
 ### 4. Update the TDLG configuration:<br/>
    > `vim ./envs/env_vault/env_cfg/ExaLearnBlockCoPolymerTDLG-v3.json` <br/>
    Modify `app_core` to either "cpu" (in that case, you may update the `app_threads` value accordingly) or "gpu".
+   Set the number of threads in "app_threads", to manage the resources each occurrence of TDLG environment will use.
 
 ### 5. Try a testing run:<br/>
    >`cd ../../../../`<br/>
    >`python driver/test_tdlg_v3.py`
 
 ### 6. For job submission:<br/>
+   Below is an example of bsub file.  Make sure that the **OMP_NUM_THREADS** in the conda is the same as the **--bind packed** setting in the jsrun.  These two settings should match the "app_threads" setting in the configuration in step 4 above.
+
     #!/bin/bash
     #BSUB -P <project>
     #BSUB -W 02:00
@@ -59,4 +62,4 @@
     export OMP_PLACES=cores
     export OMP_PROC_BIND=close
 
-    jsrun --nrs 96 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python ./driver/driver_example.py --output_dir '/gpfs/alpine/ast153/scratch/saghosh/exp-r16/' --env 'ExaLearnBlockCoPolymerTDLG-v3' --agent 'DQN-LSTM-v0' --n_episodes '10' --n_steps '10' --run_type 'static-omp'
+    jsrun --nrs 96 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python ./driver/driver_example.py --output_dir '<output folder>' --env 'ExaLearnBlockCoPolymerTDLG-v3' --agent 'DQN-LSTM-v0' --n_episodes '10' --n_steps '10' --run_type 'static-omp'
