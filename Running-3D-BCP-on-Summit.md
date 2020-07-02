@@ -19,9 +19,10 @@
 
    Save the above Makefile settings and compile:<br/>
    **CPU version:**
-   >`vi ./envs/env_vault/LibTDLG/TDLG_CPU/Makefile`
-   make sure the following settings are used.
-   >`CFLAGS = -std=c++17 -I./ -DPREC_FP32 -DOMP -fvisibility=default -O2`
+   >`vi ./envs/env_vault/LibTDLG/TDLG_CPU/Makefile`<br/>
+
+   make sure the following settings are used.<br/>
+   >`CFLAGS = -std=c++17 -I./ -DPREC_FP32 -DOMP -fvisibility=default -O2`<br/>
    >`LFLAGS = -lm -lgomp`
 
    save the above Makefile, and compile:<br/>
@@ -32,7 +33,7 @@
    >`vi ./envs/env_vault/LibTDLG/TDLG_GPU/Makefile`<br/>
 
    make sure the following two settings are used. change the cuda version accordingly in LFLAGS setting: (below setting examples use cuda version 10.1.243. `module list` will show the specific version currently used.) <br/>
-   >`LFLAGS = -lm -L/sw/summit/cuda/10.1.243/lib64 -lcudart -lcuda`<br/>
+   > `LFLAGS = -lm -L/sw/summit/cuda/10.1.243/lib64 -lcudart -lcuda`<br/>
    >`CUDA_FLAGS = -arch=sm_70`
    
    Save the above Makefile settings and compile:<br/>
