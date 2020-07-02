@@ -45,7 +45,7 @@
    >`python driver/test_tdlg_v3.py`
 
 ### 6. For job submission:<br/>
-   Below is an example of bsub file.  Make sure that the **OMP_NUM_THREADS** in the conda is the same as the **--bind packed** setting in the jsrun.  These two settings should match the "app_threads" setting in the configuration in step 4 above.
+   Below is an example of bsub file.  For maximum performance, the **OMP_NUM_THREADS** in the conda should be set the same as the **--bind packed** setting in the jsrun.  These two settings should also match the "app_threads" setting in the configuration shown in step 4.
 
     #!/bin/bash
     #BSUB -P <project>
