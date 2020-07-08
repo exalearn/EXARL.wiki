@@ -78,27 +78,15 @@ Summit job step viewer: https://jsrunvisualizer.olcf.ornl.gov/
 
 ### About the default configuration
 (from Tom Papatheodore, OLCF Support) \
-The CUDA runtime will label GPUs within a resource set starting with index 0 \
-regardless of the actual GPU ID on the system. For example, if you define 2 \
-resource sets, each with 3 GPUs, then the CUDA runtime will label them as 0-2 \
-for the first resource set and also 0-2 for the second resource set - even \
-though they are actually GPUs 0-2 (first resource set) and GPUs 3-5 (second \
-resource set). See the example below where RT_GPU_id prints the CUDA runtime \
-labeling of GPUs and GPU_id prints the global GPU ID on the node. \
+The CUDA runtime will label GPUs within a resource set starting with index 0 regardless of the actual GPU ID on the system. For example, if you define 2 resource sets, each with 3 GPUs, then the CUDA runtime will label them as 0-2 for the first resource set and also 0-2 for the second resource set, even though they are actually GPUs 0-2 (first resource set) and GPUs 3-5 (second resource set). See the example below where RT_GPU_id prints the CUDA runtime labeling of GPUs and GPU_id prints the global GPU ID on the node. \
 `
-[tpapathe@batch1: ~/repositories/Hello_jsrun]$ jsrun -n2 -c21 -g3 -a1
--bpacked:21 ./hello_jsrun | sort
----------- MPI Ranks: 2, OpenMP Threads: 1, GPUs per Resource Set: 3 ----------
-MPI Rank 000, OMP_thread 00 on HWThread 000 of Node f02n05 - RT_GPU_id 0 1 2 :
-GPU_id 0 1 2
-MPI Rank 001, OMP_thread 00 on HWThread 088 of Node f02n05 - RT_GPU_id 0 1 2 :
-GPU_id 3 4 5
-`
-So the one MPI rank in the first resource set (rank 0) has access to global GPU \
-IDs 0-2 and also shows GPUs IDs 0-2 from the CUDA runtime, but the one MPI rank \
-in the second resource set (rank 1) has access to global GPU IDs 3-5 although \
-the CUDA runtime labels them as 0-2. However, the MPI ranks do actually have \
-access to different GPUs.\ 
+[tpapathe@batch1: ~/repositories/Hello_jsrun]$ jsrun -n2 -c21 -g3 -a1 -bpacked:21 ./hello_jsrun | sort`\
+`---------- MPI Ranks: 2, OpenMP Threads: 1, GPUs per Resource Set: 3 ----------`\
+`MPI Rank 000, OMP_thread 00 on HWThread 000 of Node f02n05 - RT_GPU_id 0 1 2 :`\
+`GPU_id 0 1 2`\
+`MPI Rank 001, OMP_thread 00 on HWThread 088 of Node f02n05 - RT_GPU_id 0 1 2 :`\
+`GPU_id 3 4 5`\
+So the one MPI rank in the first resource set (rank 0) has access to global GPU IDs 0-2 and also shows GPUs IDs 0-2 from the CUDA runtime, but the one MPI rank in the second resource set (rank 1) has access to global GPU IDs 3-5 although the CUDA runtime labels them as 0-2. However, the MPI ranks do actually have access to different GPUs.
 
 ### Known issues
 1. The Python logging module can cause heavy slowdowns due to I/O overhead.
