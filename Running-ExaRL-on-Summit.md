@@ -47,8 +47,8 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 when multiple processes and GPUs are involved): \
 `bsub -Is -alloc_flags "gpumps" -P ast153 -nnodes 1 -W 2:00 $SHELL`
 
-2. Set environment, for example, after activating the conda environment, \
-I set the two variables (additionally, you may also have to set PYTHONPATH again): \
+2. Set environment, for example, after adding necessary modules and activating the conda environment: \
+`source /ccs/proj/ast153/ExaLearn/set_summit_env.sh`\
 `conda activate exarl_summit`\
 `export OMP_NUM_THREADS=1`\
 Do not set CUDA_VISIBLE_DEVICES, but use the jobs script below with multiple resource sets.
