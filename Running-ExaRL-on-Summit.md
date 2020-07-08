@@ -43,8 +43,10 @@ export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
 ## Running a job
-1. Get an interactive allocation (using "gpumps" option is important \ 
-when multiple processes and GPUs are involved): \
+1. Get an interactive allocation ("gpumps" option can be used \ 
+when multiple processes need to access a particular GPU, however \
+it turns on CUDA MPS, which usually increase kernel launch times, so \
+use only if necessary): \
 `bsub -Is -alloc_flags "gpumps" -P ast153 -nnodes 1 -W 2:00 $SHELL`
 
 2. Set environment, for example, after adding necessary modules and activating the conda environment: \
