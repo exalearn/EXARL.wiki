@@ -73,7 +73,7 @@ Placeholder_4: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Placeholder_5: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 ...`
 
-Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html
+Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html \
 Summit job step viewer: https://jsrunvisualizer.olcf.ornl.gov/
 
 ### About the default configuration
