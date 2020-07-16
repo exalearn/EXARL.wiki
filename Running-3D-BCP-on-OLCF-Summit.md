@@ -82,14 +82,6 @@ It is possible to improve the CPU times further by using aggressive compiler opt
 |2(12)| 461.12 |
 |4(24)| 737.59  |
 
-The correctness of 3D BCP code is assessed using `driver/test_tdlg_v3.py` script (that runs for a single episode and 10 steps), which prints the results difference (cumulative rewards for 10 steps is 10) and average per-step execution time. Following table lists the execution time per step and the results difference.
-
-| TDLG_CPU (best GCC)  | TDLG_CPU (best XL)  | TDLG_GPU (Summit) | TDLG_GPU (Darwin)
-|-------------| ------------- |------------- |------------- |
-| 1.69s, 4.0E-06  | 2.012s, 4.0E-06 | 0.502s, 4.0E-06|0.502s, 4.0E-06 |
-
-The TDLG_GPU version used the default one task per GPU configuration on Summit, comparatively, when CUDA MPS is turned on to run TDLG_GPU, the results are about 3x slower per step (mostly due to a very high kernel launch overhead).
- 
 Similar optimizations are possible by building TDLG_CPU with IBM XL compiler, in order to do so, modify the Makefile as follows:
 
     CC = xlC
@@ -104,3 +96,11 @@ Similar optimizations are possible by building TDLG_CPU with IBM XL compiler, in
         $(CC) $(CFLAGS) -c -qpic *.cpp
     clean:
         rm -f *.o *~
+
+The correctness of 3D BCP code is assessed using `driver/test_tdlg_v3.py` script (that runs for a single episode and 10 steps), which prints the results difference (cumulative rewards for 10 steps is 10) and average per-step execution time. Following table lists the execution time per step and the results difference.
+
+| TDLG_CPU (best GCC)  | TDLG_CPU (best XL)  | TDLG_GPU (Summit) | TDLG_GPU (Darwin)
+|-------------| ------------- |------------- |------------- |
+| 1.69s, 4.0E-06  | 2.012s, 4.0E-06 | 0.502s, 4.0E-06|0.502s, 4.0E-06 |
+
+The TDLG_GPU version used the default one task per GPU configuration on Summit, comparatively, when CUDA MPS is turned on to run TDLG_GPU, the results are about 3x slower per step (mostly due to a very high kernel launch overhead).
