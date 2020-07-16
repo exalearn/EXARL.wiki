@@ -63,3 +63,36 @@
     export OMP_PROC_BIND=close
 
     jsrun --nrs 96 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python ./driver/driver_example.py --output_dir '<output folder>' --env 'ExaLearnBlockCoPolymerTDLG-v3' --agent 'DQN-LSTM-v0' --n_episodes '10' --n_steps '10' --run_type 'static-omp'
+
+### Execution time analysis on Summit
+
+The TDLG_CPU code uses OpenMP 4.0 pragmas for shared-memory parallelization, and following average execution times over a number of processes are observed for the `driver/driver_example.py` script that ran for 10 steps and 10 episodes. Following table compares execution times (in secs.) of ExaCartPole-V1 and 3D BCP (TDLG_CPU) environments. The TDLG_CPU environment uses 7 OpenMP threads. 
+
+| Nodes(Processes) | TDLG_CPU  | ExaCartPole-V1 |
+|-------------| ------------- | ------------- |
+|1(6)| 394.40  | 18.16  |
+|2(12)| 538.90 | 38.71  |
+|4(24)| 801.46  | 71.59  |
+
+It is possible to improve the CPU times further by using aggressive compiler optimizations and minor tweaks in the BCP C++ code. For instance, the following was found to improve the performance by ~8-20%: 1) In `update_field.cpp` and `update_field_noisy.cpp`, modified blocking factor to 4 from 8 (`bsz,bsx,bsy`), and 2) Added some fast math optimization flags for building TDLG_CPU (potentially could lead to non-IEEE-754 compliant arithmetic): `CFLAGS = -std=c++17 -mcpu=native -ffast-math -funsafe-math-optimizations -I./ -fopenmp -fopenmp-simd -DPREC_FP32 -DOMP -fvisibility=default -O3`. Results are as follows (compare with the table above):
+
+| Nodes(Processes) | TDLG_CPU (w aggressive compiler options)  |
+|-------------| ------------- |
+|1(6)| 313.04  |
+|2(12)| 461.12 |
+|4(24)| 737.59  |
+
+Similar optimizations are possible by building TDLG_CPU with IBM XL compiler, in order to do so, modify the Makefile as follows:
+
+    CC = xlC
+    PROG = LibTDLG_CPU
+    CFLAGS = -std=gnu++1y -qsmp=omp -qsimd -I./ -DPREC_FP32 -DOMP -O3 -qhot -qarch=pwr9 -qtune=pwr9
+    LFLAGS = -lm -Wl,-rpath=/sw/summit/xl/16.1.1-5/lib/ -lxlsmp
+    OBJ = *.o
+    MYLIB = $(PROG).so
+    Lib:$(OBJ)
+        $(CC) FH_RS.o update_field_noisy.o update_field.o -shared -o ./$(MYLIB) $(CFLAGS) $(LFLAGS)
+    $(OBJ):
+        $(CC) $(CFLAGS) -c -qpic *.cpp
+    clean:
+        rm -f *.o *~
