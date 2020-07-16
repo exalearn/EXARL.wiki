@@ -66,7 +66,7 @@
 
 ### Execution time analysis on Summit
 
-The TDLG_CPU code uses OpenMP 4.0 pragmas for shared-memory parallelization, and following average execution times over a number of processes are observed for the `driver/driver_example.py` script that ran for 10 steps and 10 episodes. Following table compares execution times (in secs.) of ExaCartPole-V1 and 3D BCP (TDLG_CPU) environments. The TDLG_CPU environment uses 7 OpenMP threads. 
+The TDLG_CPU code uses OpenMP 4.0 pragmas for shared-memory parallelization, and following average execution times over a number of processes are observed for the `driver/driver_example.py` script that ran for 10 steps and 10 episodes. Following table compares execution times (in secs.) of ExaCartPole-V1 and 3D BCP (TDLG_CPU) environments. The TDLG_CPU environment uses 7 OpenMP threads. The ExaCartPole runs are about 20x faster than TDLG_CPU.
 
 | Nodes(Processes) | TDLG_CPU  | ExaCartPole-V1 |
 |-------------| ------------- | ------------- |
@@ -76,12 +76,20 @@ The TDLG_CPU code uses OpenMP 4.0 pragmas for shared-memory parallelization, and
 
 It is possible to improve the CPU times further by using aggressive compiler optimizations and minor tweaks in the BCP C++ code. For instance, the following was found to improve the performance by ~8-20%: 1) In `update_field.cpp` and `update_field_noisy.cpp`, modified blocking factor to 4 from 8 (`bsz,bsx,bsy`), and 2) Added some fast math optimization flags for building TDLG_CPU (potentially could lead to non-IEEE-754 compliant arithmetic): `CFLAGS = -std=c++17 -mcpu=native -ffast-math -funsafe-math-optimizations -I./ -fopenmp -fopenmp-simd -DPREC_FP32 -DOMP -fvisibility=default -O3`. Results are as follows (compare with the table above):
 
-| Nodes(Processes) | TDLG_CPU (w aggressive compiler options)  |
+| Nodes(Processes) | TDLG_CPU (w aggressive GCC compiler options)  |
 |-------------| ------------- |
 |1(6)| 313.04  |
 |2(12)| 461.12 |
 |4(24)| 737.59  |
 
+The correctness of 3D BCP code is assessed using `driver/test_tdlg_v3.py` script (that runs for a single episode and 10 steps), which prints the results difference (cumulative rewards for 10 steps is 10) and average per-step execution time. Following table lists the execution time per step and the results difference.
+
+| TDLG_CPU (best GCC)  | TDLG_CPU (best XL)  | TDLG_GPU (Summit) | TDLG_GPU (Darwin)
+|-------------| ------------- |------------- |------------- |
+| 1.69s, 4.0E-06  | 2.012s, 4.0E-06 | 0.502s, 4.0E-06|0.502s, 4.0E-06 |
+
+The TDLG_GPU version used the default one task per GPU configuration on Summit, comparatively, when CUDA MPS is turned on to run TDLG_GPU, the results are about 3x slower per step (mostly due to a very high kernel launch overhead).
+ 
 Similar optimizations are possible by building TDLG_CPU with IBM XL compiler, in order to do so, modify the Makefile as follows:
 
     CC = xlC
