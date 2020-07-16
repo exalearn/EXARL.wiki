@@ -38,7 +38,8 @@
 ### 4. Update the TDLG configuration:<br/>
    > `vim ./envs/env_vault/env_cfg/ExaLearnBlockCoPolymerTDLG-v3.json` <br/>
    Modify `app_core` to either "cpu" (in that case, you may update the `app_threads` value accordingly) or "gpu".
-   Set the number of threads in "app_threads", to manage the resources each occurrence of TDLG environment will use.
+   Set the number of threads in "app_threads", to manage the resources each occurrence of TDLG environment will use. Also, change the path of 
+   the environment in the value part of "app_dir", for e.g., I had to modify "app_dir" as: `"app_dir"   : "./envs/env_vault/LibTDLG/"`. 
 
 ### 5. Try a testing run:<br/>
    >`cd ../../../../`<br/>
