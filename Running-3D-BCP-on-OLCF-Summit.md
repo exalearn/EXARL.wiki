@@ -105,3 +105,11 @@ The correctness of 3D BCP code is assessed using `driver/test_tdlg_v3.py` script
 | 1.69s, 4.0E-06  | 2.012s, 4.0E-06 | 0.502s, 4.0E-06|0.502s, 4.0E-06 |
 
 The TDLG_GPU version used the default one task per GPU configuration on Summit, comparatively, when CUDA MPS is turned on to run TDLG_GPU, the results are about 3x slower per step (mostly due to a very high kernel launch overhead).
+The above results are using versions before develop tag v0.1.
+On Cori GPU (using `devel_v0.3`), the results are:
+| # CPU | # GPU | Avg elapsed time (sec) |
+|------:|------:|-----------------------:|
+|     5 |     1 |                     38 |
+|    10 |     2 |                     69 |
+|    20 |     4 |                    119 |
+|    40 |     8 |                    219 |
