@@ -51,5 +51,5 @@ One can determine which git commit version of the ExaRL code is in the image by
 running
 
 ```
-shifter /bin/bash -c "cd /ExaRL.git && git rev-parse HEAD
+shifter /bin/bash -c "cd /ExaRL.git && git rev-parse --short HEAD"
 ```
