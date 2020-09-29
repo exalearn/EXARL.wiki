@@ -56,7 +56,33 @@ Do not set CUDA_VISIBLE_DEVICES, but use the jobs script below with multiple res
 
 
 3. Run the job after getting an allocation: \
-`jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:1 python <...>`
+`jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python <...>`
+
+Example script to run BCP TDLG RL environment (this particular example shows the CPU version) \
+on multiple nodes (pay attention to the passed arguments, you may not need to pass those or may \
+need to change the value of the arguments): \
+```
+#!/bin/bash
+#BSUB -P AST153
+#BSUB -W 1:30
+#BSUB -nnodes 32
+#BSUB -J ExaRL_TDLG
+#BSUB -o ExaRL_TDLG.%J
+#BSUB -e ExaRL_TDLG.%J
+
+source /ccs/proj/ast153/ExaLearn/set_summit_env.sh
+conda activate exarl_summit
+export OMP_NUM_THREADS=7
+
+for t in 1 2 4 8 16 32
+do
+export nres=$((t*6))
+echo "---------------------------------------"
+echo "Running ExaRL with TDLG-CPU on $t nodes"
+echo "---------------------------------------"
+jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority GPU-CPU --launch_distribution packed --bind packed:7 python driver/driver_example.py --output_dir /gpfs/alpine/ast153/scratch/$USER/ --env ExaLearnBlockCoPolymerTDLG-v3 --n_episodes 500 --n_steps 60 --learner_type async --agent DQN-v0 --model_type LSTM --action_type fixed
+done
+```
 ​
 Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov
 or use https://jobstepviewer.olcf.ornl.gov \
@@ -88,10 +114,24 @@ The CUDA runtime will label GPUs within a resource set starting with index 0 reg
 `GPU_id 3 4 5`\
 So the one MPI rank in the first resource set (rank 0) has access to global GPU IDs 0-2 and also shows GPUs IDs 0-2 from the CUDA runtime, but the one MPI rank in the second resource set (rank 1) has access to global GPU IDs 3-5 although the CUDA runtime labels them as 0-2. However, the MPI ranks do actually have access to different GPUs.
 
-### Known issues
-1. The Python logging module can cause heavy slowdowns due to I/O overhead.
+### MPI performance
+As per Summit user guide, the official MPI distribution of Summit, i.e., Spectrum MPI is \
+tuned to minimize latency and not bandwidth. If the code makes heavy use of all-to-all type \
+collectives at some point, then bandwidth maximization would be ideal, and the following \
+environment variables must be passed (from: https://docs.olcf.ornl.gov/systems/summit_user_guide.html) \
+`$ export PAMI_ENABLE_STRIPING=1`\
+`$ export PAMI_IBV_ADAPTER_AFFINITY=1`\
+`$ export PAMI_IBV_DEVICE_NAME="mlx5_0:1,mlx5_3:1"`\
+`$ export PAMI_IBV_DEVICE_NAME_1="mlx5_3:1,mlx5_0:1"`\
+In the current version of the code (develop: 053f0f0533040a2a4d45f8ff0b9779b954a5d9ac) these \
+variables did not make any difference.
 
-2. [[[Needs confirmation]]] When exclusively using CPU(s) for training, you may not be able \
-to assign all possible processor threads of a node (for e.g., an IBM AC922 node in Summit has \
-42 cores over two sockets, and each core can have up to 4 active threads) to MPI, as \
-the underlying Keras platform may use multiprocessing module to spawn extra threads. 
+### Known issues
+1. The Python logging module can cause heavy slowdowns due to I/O overhead. \
+In that case, check out if unbuffered I/O is used (or flush output buffer).
+
+2. [[[Needs confirmation]]] Normally we use GPUs for training, but when exclusively using \
+CPU(s) for training, you may not be able to assign all possible processor threads of a node \
+(for e.g., an IBM AC922 node in Summit has 42 cores over two sockets, and each core can have \
+up to 4 active threads) to MPI, as the underlying Keras platform may use multiprocessing module \
+to spawn extra threads. 
