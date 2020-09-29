@@ -65,6 +65,30 @@
 
     jsrun --nrs 96 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python ./driver/driver_example.py --output_dir '<output folder>' --env 'ExaLearnBlockCoPolymerTDLG-v3' --agent 'DQN-LSTM-v0' --n_episodes '10' --n_steps '10' --run_type 'static-omp'
 
+Example script to run CPU/OpenMP version of TDLG on multiple Summit nodes (pay attention to the passed arguments, you may not need to pass those or may need to change the value of the arguments):
+```
+#!/bin/bash
+#BSUB -P AST153
+#BSUB -W 1:30
+#BSUB -nnodes 32
+#BSUB -J ExaRL_TDLG
+#BSUB -o ExaRL_TDLG.%J
+#BSUB -e ExaRL_TDLG.%J
+
+source /ccs/proj/ast153/ExaLearn/set_summit_env.sh
+conda activate exarl_summit
+export OMP_NUM_THREADS=7
+
+for t in 1 2 4 8 16 32
+do
+export nres=$((t*6))
+echo "---------------------------------------"
+echo "Running ExaRL with TDLG-CPU on $t nodes"
+echo "---------------------------------------"
+jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority GPU-CPU --launch_distribution packed --bind packed:7 python driver/driver_example.py --output_dir /gpfs/alpine/ast153/scratch/$USER/ --env ExaLearnBlockCoPolymerTDLG-v3 --n_episodes 500 --n_steps 60 --learner_type async --agent DQN-v0 --model_type LSTM --action_type fixed
+done
+```
+
 ### Execution time analysis on Summit
 
 The TDLG_CPU code uses OpenMP 4.0 pragmas for shared-memory parallelization, and following average execution times over a number of processes are observed for the `driver/driver_example.py` script that ran for 10 steps and 10 episodes. Following table compares execution times (in secs.) of ExaCartPole-V1 and 3D BCP (TDLG_CPU) environments. The TDLG_CPU environment uses 7 OpenMP threads. The ExaCartPole runs are about 20x faster than TDLG_CPU.
