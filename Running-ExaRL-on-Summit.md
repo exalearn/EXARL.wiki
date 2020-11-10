@@ -42,6 +42,12 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
+### Building mpi4py (Optional, if conda install of mpi4py doesn't work)
+wget https://github.com/mpi4py/mpi4py/archive/3.0.3.tar.gz
+tar -xvzf 3.0.3.tar.gz
+python setup.py build --mpicc `which mpicc`
+python setup.py install --user
+
 ## Running a job
 1. Get an interactive allocation ("gpumps" option can be used when multiple processes need to access \
 a particular GPU; however it turns on CUDA MPS, which usually increase kernel launch times, so \
