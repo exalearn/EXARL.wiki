@@ -45,7 +45,7 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 ### Building mpi4py (Optional, if conda install of mpi4py doesn't work)
 wget https://github.com/mpi4py/mpi4py/archive/3.0.3.tar.gz \
 tar -xvzf 3.0.3.tar.gz \
-python setup.py build --mpicc `which mpicc` \
+python setup.py build --mpicc \`which mpicc\` \
 python setup.py install --user
 
 ## Running a job
