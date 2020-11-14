@@ -1,55 +1,78 @@
 **Computing Environment Intructions**
 
 ExaRL is configured for the [Cori GPU](https://docs-dev.nersc.gov/cgpu) cluster
-at NERSC. It is built as Docker container, which is executed using
+at NERSC. Its dependencies are provided in a Docker image, which is executed
+using
 [Shifter](https://www.nersc.gov/research-and-development/user-defined-images/).
 The image is uploaded to the [NERSC private
 registry](https://docs.nersc.gov/development/shifter/how-to-use/#using-nerscs-private-registry)
-under the name `registry.services.nersc.gov/friesen/exarl:0.1`. (The `0.1` is a
-meainingless version number, and the image itself is often updated with the
-latest version of the code built from the GitHub repository.)
+under the name `registry.nersc.gov/apg/exarl-ngc:0.1`. (The `0.1` is a
+meainingless version number and can be ignored.)
 
-The image contains the ExaRL code in the directory `/ExaRL.git`. To run the
-code with 4 MPI processes, and 1 GPU per process (4 GPUs total) on Cori GPU:
+The image mentioned above does *not* contain the ExaRL code itself. However,
+one can build ExaRL against the dependencies provided in that image. To do so,
+one can run the following commands on Cori (either a login node or a GPU node):
 
+```console
+shifter --image=registry.nersc.gov/apg/exarl-ngc:0.1 /bin/bash
+cd /path/to/ExaRL
+pip install -e .
+exit
 ```
+
+The above steps will load the Shifter image containing the ExaRL dependencies,
+then build ExaRL against the contents of that image, and then exit the image.
+Note that, unlike Docker which overwrites the entire file system with the
+contents of the image, Shifter ensures that all NERSC file systems (`$HOME`,
+`$SCRATCH`, CFS, etc) continue to be visible even when the image is loaded.
+
+In the above example, ExaRL will be installed into `/path/to/ExaRL`. One must
+ensure that `PYTHONPATH` includes that directory, or else execution of the code
+will fail due to being unable to find the `exarl` Python module.
+
+Example scripts for running the ExaRL code on Cori GPU are located here on the
+NERSC [Community File System
+(CFS)](https://docs.nersc.gov/filesystems/community/):
+
+```console
+/global/cfs/cdirs/m3363/exarl-profiling/template-job-scripts
+```
+
+To run the code with 8 MPI processes, and 1 GPU per process (8 GPUs total) on
+Cori GPU:
+
+```console
 #!/bin/bash
 #SBATCH -C gpu
-#SBATCH -n 4
-#SBATCH -c 10
+#SBATCH -n 8
 #SBATCH --gpus-per-task=1
-#SBATCH -N 1
-#SBATCH -t 10
-#SBATCH -J ExaRL-benchmark-devel_v0.4_40c4g
-#SBATCH -o ExaRL-benchmark-devel_v0.4_40c4g.%j.out
+#SBATCH -c 10
+#SBATCH -t 120
+#SBATCH -J ExaRL-ExaLearnBlockCoPolymerTDLG-v3-8g-cgpu
+#SBATCH -o ExaRL-ExaLearnBlockCoPolymerTDLG-v3-8g-cgpu.%j.out
 #SBATCH -L cfs
-#SBATCH -A m1759
-#SBATCH -q special
-#SBATCH --image=registry.services.nersc.gov/friesen/exarl:0.1
+#SBATCH --image=registry.nersc.gov/apg/exarl-ngc:0.1
+#SBATCH --gpu-bind=map_gpu:0,1,2,3,4,5,6,7,8
 
 export SLURM_CPU_BIND="cores"
 
-srun shifter /bin/bash -c \
-  "cd /ExaRL.git && \
-  python3 \
-    driver/driver_example.py \
-    --output_dir /global/cfs/cdirs/m3363/exarl-profiling/devel_v0.4/corigpu \
-    --env ExaLearnBlockCoPolymerTDLG-v3 \
-    --n_episodes 10 \
-    --n_steps 100 \
-    --learner_type impala \
-    --agent DQN-v0 \
-    --model_type LSTM"
+output_dir="${$SCRATCH}/exarl-output-${SLURM_JOB_ID}"
+mkdir ${output_dir}
+cd /global/cfs/cdirs/m3363/exarl-profiling/ExaRL.git 
+
+srun \
+shifter \
+python \
+  driver/driver_example.py \
+  --output_dir ${output_dir} \
+  --env ExaLearnBlockCoPolymerTDLG-v3 \
+  --n_episodes 500 \
+  --n_steps 60 \
+  --learner_type async \
+  --agent DQN-v0 \
+  --model_type LSTM
 ```
 
-Note that the argument of `--output_dir` must be specified, and must be a NERSC
-file system location, otherwise the code will fail because it will attempt to
-write the output to the PWD which will be `/ExaRL.git` in the image, which is
-read-only (along with the rest of the contents of the image).
-
-One can determine which git commit version of the ExaRL code is in the image by
-running
-
-```
-shifter /bin/bash -c "cd /ExaRL.git && git rev-parse --short HEAD"
-```
+Note that the argument of `--output_dir` must be a NERSC file system location,
+not a location inside the Shifter image, otherwise the code will fail because
+the contents of Shifter images are mounted read-only. 
