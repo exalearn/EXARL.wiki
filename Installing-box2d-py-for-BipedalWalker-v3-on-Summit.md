@@ -6,8 +6,14 @@ Currently Loaded Modules:
 Installation instructions:
 
 ```
+conda install -c anaconda swig
 git clone https://github.com/pybox2d/pybox2d -b 2.3.1
 cd pybox2d/
 CXX=`which g++` CC=`which gcc` python setup.py build
 CXX=`which g++` CC=`which gcc` python setup.py install
+```
+
+Running on Summit:
+```
+jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority GPU-CPU --launch_distribution packed --bind packed:7 python exarl/driver --output_dir /gpfs/alpine/ast153/scratch/$USER/results_dir/ --env BipedalWalker-v3 --n_episodes 10 --n_steps 10 --workflow async --agent DDPG-v0 --model_type AC --action_type variable
 ```
