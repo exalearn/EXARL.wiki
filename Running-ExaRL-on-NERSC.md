@@ -89,7 +89,7 @@ pip install -e . --user
 ...
 ```
 
-Get an interactive node
+Get an interactive node, then run EXARL
 ```
 module load tensorflow/gpu-2.1.0-py37
 conda activate exarl
