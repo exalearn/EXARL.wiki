@@ -76,3 +76,22 @@ python \
 Note that the argument of `--output_dir` must be a NERSC file system location,
 not a location inside the Shifter image, otherwise the code will fail because
 the contents of Shifter images are mounted read-only. 
+
+
+## Create an environment using `conda`
+
+Create a conda environment (i.e. `exarl`)
+```
+module load tensorflow/gpu-2.1.0-py37
+conda activate exarl
+# install whatever EXARL needs
+pip install -e . --user
+...
+```
+
+Get an interactive node
+```
+module load tensorflow/gpu-2.1.0-py37
+conda activate exarl
+srun -n 2 -c 2  python exarl/driver/ --env ExaBoosterDiscrete-v0 --n_episodes 100 --n_steps 100 --learner_procs 1
+```
