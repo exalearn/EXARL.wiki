@@ -80,7 +80,7 @@ the contents of Shifter images are mounted read-only.
 
 ## Create an environment using `conda`
 
-* This instruction for using Cori GPU.
+* This instruction is for using Cori GPU.
 ```
 module load cgpu
 ```
