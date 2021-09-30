@@ -80,6 +80,11 @@ the contents of Shifter images are mounted read-only.
 
 ## Create an environment using `conda`
 
+* This instruction for using Cori GPU.
+```
+module load cgpu
+```
+
 Create a conda environment (i.e. `exarl`)
 ```
 module load tensorflow/gpu-2.1.0-py37
