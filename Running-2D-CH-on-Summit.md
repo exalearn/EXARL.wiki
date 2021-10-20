@@ -27,8 +27,6 @@ to understand how to use ch and image_struct
 ### [Image Structure](https://github.com/exalearn/image_structure) by Anthony M. DeGennaro and Kevin G. Yager
   * Anthony modified Kevin's image structure generator, and it outputs about 200 components for each image by default.
 
-- `docker` branch for `image_structure`, and `docker-devel` branch for `cahnhilliard_2d`
-
 # Build 
 ```
 cd [/PATH/TO]/cahnhilliard_2d/cpp \
