@@ -1,12 +1,16 @@
 # Load Modules
+```
 module purge \
 module load gcc \
 module load cmake \
 module load boost \
 module load cuda 
+```
 
 # Conda install
+```
 conda install numpy scipy matplotlib pyyaml setuptools cmake cffi typing pandas 
+```
 
 # Install PyTorch and mpi4py
 
@@ -26,7 +30,7 @@ to understand how to use ch and image_struct
 - docker branch for image_structure, and docker-devel branch for cahnhilliard_2d
 
 # Build 
-
+```
 cd [/PATH/TO]/cahnhilliard_2d/cpp \
 mkdir build/ \
 cd build/  
@@ -42,3 +46,4 @@ cmake -DCMAKE_C_FLAGS="${cflags}" \
       -DCMAKE_INSTALL_PREFIX=${PWD}/../install \
       .. \
 make
+```
