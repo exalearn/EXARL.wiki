@@ -1,10 +1,10 @@
 # Load Modules
 ```
-module purge \
-module load gcc \
-module load cmake \
-module load boost \
-module load cuda 
+module purge
+module load gcc
+module load cmake
+module load boost
+module load cuda
 ```
 
 # Conda install
