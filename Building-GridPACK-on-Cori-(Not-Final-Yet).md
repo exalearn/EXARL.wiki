@@ -2,6 +2,7 @@
 > module purge \
  module load gcc \
  module load boost \
+ module load ga/5.7 \
  module load petsc-real-64/3.11.2 \
  module load parmetis/4.0.3
 
