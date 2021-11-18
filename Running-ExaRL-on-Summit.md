@@ -15,7 +15,9 @@ If you need to install additional dependencies, install them in your local copy 
 ## Method 2:
 ### module loading
 module purge \
-module load cuda/10.1.168 \
+module load spectrum-mpi/10.4.0.3-20210112 \
+module load cuda/11.0.3 \
+module load open-ce/1.2.0-py38-0 \
 module load gcc/.8.1.1-cuda10 spectrum-mpi \
 module load ibm-wml-ce 
 
@@ -42,7 +44,7 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
-### Building mpi4py (Optional, if conda install of mpi4py doesn't work)
+### Building mpi4py (Optional, if conda install of mpi4py doesn't work. Recommended: run `module load spectrum-mpi/10.4.0.3-20210112`)
 wget https://github.com/mpi4py/mpi4py/archive/3.0.3.tar.gz \
 tar -xvzf 3.0.3.tar.gz \
 cd mpi4py-3.0.3 \
