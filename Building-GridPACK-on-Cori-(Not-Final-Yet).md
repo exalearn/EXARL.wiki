@@ -9,7 +9,8 @@
 > git clone -b release https://gitlab.com/petsc/petsc.git petsc \
  cd petsc \
  git checkout v3.8 \
- ./configure --with-cc=gcc --with-cxx=0 --with-fc=0 --download-f2cblaslapack --download-mpich \ make all check
+ ./configure --with-cc=gcc --with-cxx=0 --with-fc=0 --download-f2cblaslapack --download-mpich \ 
+ make all check
 
 ## Clone and Build GridPack
 > git clone https://github.com/GridOPTICS/GridPACK.git \
