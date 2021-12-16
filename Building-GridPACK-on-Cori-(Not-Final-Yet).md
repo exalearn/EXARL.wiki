@@ -20,7 +20,7 @@
 
 The paths to PETSC_DIR and CMAKE_PREFIX_PATH should be specific to your environment. The values for PETSC_DIR and PETSC_ARCH can be found during a successful PETSc build. 
 
-## Error in GridaPACK build
+## Error in GridPACK build
 > -- The C compiler identification is GNU 8.3.0
 -- The CXX compiler identification is GNU 8.3.0
 -- Cray Programming Environment 2.6.2 C
