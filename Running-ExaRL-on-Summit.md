@@ -15,14 +15,14 @@ If you need to install additional dependencies, install them in your local copy 
 ## Method 2:
 ### module loading
 module purge \
-module load spectrum-mpi/10.4.0.3-20210112 \
-module load cuda/11.0.3 \
+module load spectrum-mpi \
+module load cuda \
 module load open-ce/1.2.0-py38-0 \
-module load gcc/.8.1.1-cuda10 spectrum-mpi \
-module load ibm-wml-ce 
+module load git-lfs
+
 
 ### clone the IBM CE environment
-conda create --name exarl_summit --clone ibm-wml-ce-1.7.0-1 \
+conda create --name exarl_summit --clone ibm-wml-ce-<version> \
 (NB: Please use the default version of ibm-wml-ce-<version>, check \
 `module avail ibm-wml-ce`)
 conda activate exarl_summit 
