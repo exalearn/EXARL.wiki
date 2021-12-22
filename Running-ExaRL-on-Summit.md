@@ -15,9 +15,8 @@ If you need to install additional dependencies, install them in your local copy 
 ## Method 2:
 ### module loading
 module purge \
-module load spectrum-mpi \
-module load cuda \
-module load open-ce/1.2.0-py38-0 \
+module load cuda/11.0.3
+module load open-ce/1.4.0-py37-0
 module load git-lfs
 
 
