@@ -13,21 +13,21 @@ If you need to install additional dependencies, install them in your local copy 
 [[Please do not modify the shared environment unless you exactly know what you are doing!]]
 
 ## Method 2:
-### module loading
+### Module loading
 module purge \
-module load cuda/11.0.3
-module load open-ce/1.4.0-py37-0
+module load cuda/11.0.3 \
+module load open-ce/1.4.0-py37-0 \
 module load git-lfs
 
 
-### clone the IBM CE environment
+### Clone the IBM CE environment
 conda create --name exarl_summit --clone ibm-wml-ce-<version> \
 (NB: Please use the default version of ibm-wml-ce-<version>, check \
 `module avail ibm-wml-ce`)
 conda activate exarl_summit 
 
-### install python libraries (can be moved into setup?)
-python -m pip install plotly
+### Install python libraries (can be moved into setup?)
+<!--- python -m pip install plotly
 
 ### customize gym library for Summit
 cd .. \
@@ -40,7 +40,7 @@ cd ../ExaRL \
 vi setup.py ==> delete gym (otherwise the unedited gym version will be pulled …)(could skip) \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 ​\
-export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
+export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \ --->
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
 
 ### Building mpi4py (Optional, if conda install of mpi4py doesn't work. Recommended: run `module load spectrum-mpi/10.4.0.3-20210112`)
