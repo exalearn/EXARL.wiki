@@ -130,8 +130,7 @@ environment variables must be passed (from: https://docs.olcf.ornl.gov/systems/s
 `$ export PAMI_IBV_ADAPTER_AFFINITY=1`\
 `$ export PAMI_IBV_DEVICE_NAME="mlx5_0:1,mlx5_3:1"`\
 `$ export PAMI_IBV_DEVICE_NAME_1="mlx5_3:1,mlx5_0:1"`\
-In the current version of the code (develop: 053f0f0533040a2a4d45f8ff0b9779b954a5d9ac) these \
-variables did not make any difference.
+In the current version of the code these variables did not make any difference.
 
 ### Known issues
 1. The Python logging module can cause heavy slowdowns due to I/O overhead. \
