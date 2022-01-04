@@ -3,7 +3,8 @@
 ## Method 1: Useful for quickstart. Here you clone a pre-built conda environment.
 ### Step 1: Source the script to load modules and set environment variables
 `source /ccs/proj/ast153/ExaLearn/set_summit_env.sh` \
-and clone the exarl repository `git clone --recursive https://github.com/exalearn/EXARL.git`
+and clone the exarl repository \
+`git clone --recursive https://github.com/exalearn/EXARL.git`
 ### Step 2: Clone the conda environment from project directory (you have to clone it only once, go to step 3)
 `conda create --name exarl_summit --clone /ccs/proj/ast153/ExaLearn/.conda/envs`
 ### Step 3: If you have already cloned the environment, activate it
@@ -20,6 +21,8 @@ module load cuda/11.0.3 \
 module load open-ce/1.4.0-py37-0 \
 module load git-lfs
 
+and clone the exarl repository \
+`git clone --recursive https://github.com/exalearn/EXARL.git`
 
 ### Clone the IBM CE environment
 conda create --name exarl_summit --clone ibm-wml-ce-\<version\> \
