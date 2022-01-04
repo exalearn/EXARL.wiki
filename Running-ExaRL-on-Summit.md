@@ -66,7 +66,7 @@ Do not set CUDA_VISIBLE_DEVICES, but use the jobs script below with multiple res
 3. Run the job after getting an allocation: \
 `jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python <...>`
 
-Example script to run BCP TDLG RL environment (this particular example shows the CPU version) \
+Example script to run the CartPole environment (this particular example shows the CPU version) \
 on multiple nodes (pay attention to the passed arguments, you may not need to pass those or may \
 need to change the value of the arguments): \
 ```
@@ -74,9 +74,9 @@ need to change the value of the arguments): \
 #BSUB -P AST153
 #BSUB -W 1:30
 #BSUB -nnodes 32
-#BSUB -J ExaRL_TDLG
-#BSUB -o ExaRL_TDLG.%J
-#BSUB -e ExaRL_TDLG.%J
+#BSUB -J CartPole
+#BSUB -o Cartpole.%J
+#BSUB -e CartPole.%J
 
 source /ccs/proj/ast153/ExaLearn/set_summit_env.sh
 conda activate exarl_summit
@@ -88,7 +88,7 @@ export nres=$((t*6))
 echo "---------------------------------------"
 echo "Running ExaRL with TDLG-CPU on $t nodes"
 echo "---------------------------------------"
-jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority GPU-CPU --launch_distribution packed --bind packed:7 python driver/driver_example.py --output_dir /gpfs/alpine/ast153/scratch/$USER/ --env ExaLearnBlockCoPolymerTDLG-v3 --n_episodes 500 --n_steps 60 --learner_type async --agent DQN-v0 --model_type LSTM --action_type fixed
+jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority GPU-CPU --launch_distribution packed --bind packed:7 python exarl/driver/__main__.py --output_dir /gpfs/alpine/ast153/scratch/$USER/ --env CartPole-v0 --n_episodes 500 --n_steps 60 --learner_type async --agent DQN-v0 --model_type LSTM
 done
 ```
 ​
