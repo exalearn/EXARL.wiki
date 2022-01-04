@@ -92,8 +92,7 @@ jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6
 done
 ```
 
-​# Advanced topics
-
+# Advanced topics
 Check the impact of some important jsrun arguments from: https://jobstepviewer.olcf.ornl.gov. \
 If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
@@ -111,7 +110,7 @@ Placeholder_5: (Placeholder): /job:localhost/replica:0/task:0/device:GPU:0
 Summit user-guide: https://docs.olcf.ornl.gov/systems/summit_user_guide.html \
 Summit job step viewer: https://jsrunvisualizer.olcf.ornl.gov/
 
-### About the default configuration
+## About the default configuration
 (from Tom Papatheodore, OLCF Support) \
 The CUDA runtime will label GPUs within a resource set starting with index 0 regardless of the actual GPU ID on the system. For example, if you define 2 resource sets, each with 3 GPUs, then the CUDA runtime will label them as 0-2 for the first resource set and also 0-2 for the second resource set, even though they are actually GPUs 0-2 (first resource set) and GPUs 3-5 (second resource set). See the example below where RT_GPU_id prints the CUDA runtime labeling of GPUs and GPU_id prints the global GPU ID on the node. \
 `
@@ -123,7 +122,7 @@ The CUDA runtime will label GPUs within a resource set starting with index 0 reg
 `GPU_id 3 4 5`\
 So the one MPI rank in the first resource set (rank 0) has access to global GPU IDs 0-2 and also shows GPUs IDs 0-2 from the CUDA runtime, but the one MPI rank in the second resource set (rank 1) has access to global GPU IDs 3-5 although the CUDA runtime labels them as 0-2. However, the MPI ranks do actually have access to different GPUs.
 
-### MPI performance
+## MPI performance
 As per Summit user guide, the official MPI distribution of Summit, i.e., Spectrum MPI is \
 tuned to minimize latency and not bandwidth. If the code makes heavy use of all-to-all type \
 collectives at some point, then bandwidth maximization would be ideal, and the following \
@@ -134,7 +133,7 @@ environment variables must be passed (from: https://docs.olcf.ornl.gov/systems/s
 `$ export PAMI_IBV_DEVICE_NAME_1="mlx5_3:1,mlx5_0:1"`\
 In the current version of the code these variables did not make any difference.
 
-### Known issues
+## Known issues
 1. The Python logging module can cause heavy slowdowns due to I/O overhead. \
 In that case, check out if unbuffered I/O is used (or flush output buffer).
 
