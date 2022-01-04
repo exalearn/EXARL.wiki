@@ -1,11 +1,11 @@
 # Computing Environment Instructions for Summit
 
 ## Method 1:
-### Source the script to load modules and set environment variables
+### Step 1: Source the script to load modules and set environment variables
 `source /ccs/proj/ast153/ExaLearn/set_summit_env.sh`
-### Clone the conda environment from project directory (you have to clone it only once!)
+### Step 2: Clone the conda environment from project directory (you have to clone it only once, go to step 3)
 `conda create --name exarl_summit --clone /ccs/proj/ast153/ExaLearn/.conda/envs`
-### If you have already cloned the environment, activate it
+### Step 3: If you have already cloned the environment, activate it
 `conda activate exarl_summit` \
 \
 Now, you should have the basic dependencies installed to run EXARL. 
