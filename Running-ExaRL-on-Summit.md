@@ -21,9 +21,8 @@ module load git-lfs
 
 
 ### Clone the IBM CE environment
-conda create --name exarl_summit --clone ibm-wml-ce-<version> \
-(NB: Please use the default version of ibm-wml-ce-<version>, check \
-`module avail ibm-wml-ce`)
+conda create --name exarl_summit --clone ibm-wml-ce-\<version\> \
+(NB: Please use the default version of ibm-wml-ce-\<version\>, check `module avail ibm-wml-ce`)
 conda activate exarl_summit 
 
 ### Install python libraries (can be moved into setup?)
