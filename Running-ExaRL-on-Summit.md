@@ -50,7 +50,7 @@ cd mpi4py-3.0.3 \
 python setup.py build --mpicc \`which mpicc\` \
 python setup.py install --user
 
-## Running a job
+# Running a job
 1. Get an interactive allocation ("gpumps" option can be used when multiple processes need to access \
 a particular GPU; however it turns on CUDA MPS, which usually increase kernel launch times, so \
 use only if necessary): \
