@@ -25,8 +25,8 @@ and clone the exarl repository \
 `git clone --recursive https://github.com/exalearn/EXARL.git`
 
 ### Clone the IBM CE environment
-conda create --name exarl_summit --clone ibm-wml-ce-\<version\> \
-(NB: Please use the default version of ibm-wml-ce-\<version\>, check `module avail ibm-wml-ce`)
+conda create --name exarl_summit --clone open-ce-\<version\> \
+(NB: Please use the default version of open-ce-\<version\>, check `module avail open-ce`)
 conda activate exarl_summit 
 
 ### Install python libraries
