@@ -92,8 +92,7 @@ jsrun --nrs $nres --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6
 done
 ```
 ​
-Check the impact of some important jsrun arguments from: https://jsrunvisualizer.olcf.ornl.gov
-or use https://jobstepviewer.olcf.ornl.gov \
+Check the impact of some important jsrun arguments from: https://jobstepviewer.olcf.ornl.gov. \
 If the GPU is used, then after your job completes, there will be some messages \
 from TensorFlow (assuming device logging is enabled when TF is configured), like the \
 following (note the `GPU:0`, in case CPU is used, it would be `CPU:0`):
