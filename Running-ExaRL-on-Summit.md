@@ -1,6 +1,6 @@
 # Computing Environment Instructions for Summit
 
-## Method 1:
+## Method 1: Useful for quickstart. Here you clone a pre-built conda environment.
 ### Step 1: Source the script to load modules and set environment variables
 `source /ccs/proj/ast153/ExaLearn/set_summit_env.sh` \
 and clone the exarl repository `git clone --recursive https://github.com/exalearn/EXARL.git`
@@ -13,7 +13,7 @@ Now, you should have the basic dependencies installed to run EXARL.
 If you need to install additional dependencies, install them in your local copy of the environment. \
 [[Please do not modify the shared environment unless you exactly know what you are doing!]]
 
-## Method 2:
+## Method 2: Manually create a conda environment
 ### Module loading
 module purge \
 module load cuda/11.0.3 \
