@@ -54,24 +54,26 @@ python setup.py build --mpicc \`which mpicc\` \
 python setup.py install --user
 
 # Running a job
-1. Get an interactive allocation ("gpumps" option can be used when multiple processes need to access \
+* Interactive job
+    1. Get an interactive allocation ("gpumps" option can be used when multiple processes need to access \
 a particular GPU; however it turns on CUDA MPS, which usually increase kernel launch times, so \
 use only if necessary): \
 `bsub -Is -alloc_flags "gpumps" -P ast153 -nnodes 1 -W 2:00 $SHELL`
 
-2. Set environment, for example, after adding necessary modules and activating the conda environment: \
+    2. Set environment, for example, after adding necessary modules and activating the conda environment: \
 `source /ccs/proj/ast153/ExaLearn/set_summit_env.sh`\
 `conda activate exarl_summit`\
 `export OMP_NUM_THREADS=1`\
 Do not set CUDA_VISIBLE_DEVICES, but use the jobs script below with multiple resource sets.
 
 
-3. Run the job after getting an allocation: \
+    3. Run the job after getting an allocation \
 `jsrun --nrs 6 --tasks_per_rs 1 --cpu_per_rs 7 --gpu_per_rs 1 --rs_per_host 6 --latency_priority CPU-CPU --launch_distribution packed --bind packed:7 python <...>`
 
+* Batch job \
 Example script to run the CartPole environment (this particular example shows the CPU version) \
 on multiple nodes (pay attention to the passed arguments, you may not need to pass those or may \
-need to change the value of the arguments): \
+need to change the value of the arguments):
 ```
 #!/bin/bash
 #BSUB -P AST153
