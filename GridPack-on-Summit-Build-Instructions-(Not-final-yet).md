@@ -1,0 +1,202 @@
+# PETSC Installation instruction
+
+- allocate an interactive node:
+
+`bsub -Is -W 1:30 -nnodes 1 -P <projectID> $SHELL`
+
+- Load the module files (also needed cmake)
+
+`module load gcc netlib-lapack cmake`
+
+- Use petsc git repo with  maint-3.8 branch
+
+`git checkout maint-3.8`
+
+- build with:
+
+`python2 ./configure --with-blaslapack-dir=$OLCF_NETLIB_LAPACK_ROOT/lib64 --with-debugging=0 --with-scalar-type=complex --download-superlu=1 --with-fortran-kernels=1 --download-superlu_dist --download-metis=1  --download-parmetis=1  --download-suitesparse=1 COPTFLAGS='-g -fast' CXXOPTFLAGS='-g -fast' FOPTFLAGS='-g -fast'`
+
+`make all`
+
+# GridPack Installation  
+
+- Request for an interactive node
+
+`bsub -Is -W 0:30 -nnodes 1 -P <projectID> $SHELL`
+
+-  Load following modules.
+
+`module load gcc netlib-lapack cmake boost`
+
+- Install Global Array as instructed at [GridPack_GlobalArray](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=3.7.7%20PETSC_ARCH%3D%22%22%20test-,Global%20Arrays%2C%205.6.5,-The%20EPEL%20repository)
+
+- Follow first few steps of GridPack to create directory structure as instructed [here](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=make%0A%20%20%20make%20install-,GridPACK,-Obtain%20the%20GridPACK)
+
+- Next Export PETSC environment variable.
+`export PETSC_ARCH=arch-linux2-c-opt`
+
+- Now execute the cmake following
+```
+cmake -Wdev --debug-trycompile \
+       -D GA_DIR:STRING="$PREFIX" \
+       -D USE_PROGRESS_RANKS:BOOL=OFF \
+       -D BOOST_ROOT:STRING="$BOOST_ROOT" \
+       -D PETSC_DIR:STRING="$PREFIX/petsc" \
+       -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \
+       -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \
+       -D MPIEXEC:STRING="$OMPI_DIR/bin/mpiexec" \
+       -D MPIEXEC_MAX_NUMPROCS:STRING="2" \
+       -D GRIDPACK_TEST_TIMEOUT:STRING=400 \
+       -D CMAKE_INSTALL_PREFIX:PATH="$PREFIX" \
+       -D BUILD_SHARED_LIBS:BOOL=NO \
+       ..
+```
+
+
+# Encountering following issue;
+```
+Performing C SOURCE FILE Test MULTIPASS_TEST_1_petsc_works_minimal failed with the following compile output:
+Change Dir: /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2a60f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2a60f.dir/build.make CMakeFiles/cmTC_2a60f.dir/build
+gmake[1]: Entering directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_2a60f.dir/src.c.o
+/usr/bin/cc -DMULTIPASS_TEST_1_petsc_works_minimal -I/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/include -I/ccs/home/hsharma/GridPack/petsc/include -I/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/include  -o CMakeFiles/cmTC_2a60f.dir/src.c.o -c /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_2a60f
+/autofs/nccs-svm1_sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/cmake-3.21.3-i6p4cvyr67r5c2tdenendysh56ampef7/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2a60f.dir/link.txt --verbose=1
+/usr/bin/cc -rdynamic CMakeFiles/cmTC_2a60f.dir/src.c.o -o cmTC_2a60f  -Wl,-rpath,/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libpetsc.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so 
+/usr/bin/ld: CMakeFiles/cmTC_2a60f.dir/src.c.o: undefined reference to symbol 'ompi_mpi_comm_self'
+/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so.3: error adding symbols: DSO missing from command line
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_2a60f.dir/build.make:101: cmTC_2a60f] Error 1
+gmake[1]: Leaving directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_2a60f/fast] Error 2
+
+
+...and run output:
+
+Return value: 1
+Source file was:
+
+static const char help[] = "PETSc test program.";
+#include <petscts.h>
+int main(int argc,char *argv[]) {
+  PetscErrorCode ierr;
+  TS ts;
+
+  ierr = PetscInitialize(&argc,&argv,0,help);CHKERRQ(ierr);
+  ierr = TSCreate(PETSC_COMM_WORLD,&ts);CHKERRQ(ierr);
+  ierr = TSSetFromOptions(ts);CHKERRQ(ierr);
+  ierr = TSDestroy(&ts);CHKERRQ(ierr);
+  ierr = PetscFinalize();CHKERRQ(ierr);
+  return 0;
+}
+
+Performing C SOURCE FILE Test MULTIPASS_TEST_2_petsc_works_allincludes failed with the following compile output:
+Change Dir: /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_681f2/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_681f2.dir/build.make CMakeFiles/cmTC_681f2.dir/build
+gmake[1]: Entering directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_681f2.dir/src.c.o
+/usr/bin/cc -DMULTIPASS_TEST_2_petsc_works_allincludes -I/autofs/nccs-svm1_home1/hsharma/GridPack/petsc/include -I/autofs/nccs-svm1_home1/hsharma/GridPack/petsc/arch-linux2-c-opt/include -I/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/include  -o CMakeFiles/cmTC_681f2.dir/src.c.o -c /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_681f2
+/autofs/nccs-svm1_sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/cmake-3.21.3-i6p4cvyr67r5c2tdenendysh56ampef7/bin/cmake -E cmake_link_script CMakeFiles/cmTC_681f2.dir/link.txt --verbose=1
+/usr/bin/cc -rdynamic CMakeFiles/cmTC_681f2.dir/src.c.o -o cmTC_681f2  -Wl,-rpath,/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libpetsc.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so 
+/usr/bin/ld: CMakeFiles/cmTC_681f2.dir/src.c.o: undefined reference to symbol 'ompi_mpi_comm_self'
+/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so.3: error adding symbols: DSO missing from command line
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_681f2.dir/build.make:101: cmTC_681f2] Error 1
+gmake[1]: Leaving directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_681f2/fast] Error 2
+
+
+...and run output:
+
+Return value: 1
+Source file was:
+
+static const char help[] = "PETSc test program.";
+#include <petscts.h>
+int main(int argc,char *argv[]) {
+  PetscErrorCode ierr;
+  TS ts;
+
+  ierr = PetscInitialize(&argc,&argv,0,help);CHKERRQ(ierr);
+  ierr = TSCreate(PETSC_COMM_WORLD,&ts);CHKERRQ(ierr);
+  ierr = TSSetFromOptions(ts);CHKERRQ(ierr);
+  ierr = TSDestroy(&ts);CHKERRQ(ierr);
+  ierr = PetscFinalize();CHKERRQ(ierr);
+  return 0;
+}
+
+Performing C SOURCE FILE Test MULTIPASS_TEST_3_petsc_works_alllibraries failed with the following compile output:
+Change Dir: /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_be0c7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_be0c7.dir/build.make CMakeFiles/cmTC_be0c7.dir/build
+gmake[1]: Entering directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_be0c7.dir/src.c.o
+/usr/bin/cc -DMULTIPASS_TEST_3_petsc_works_alllibraries -I/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/include -I/ccs/home/hsharma/GridPack/petsc/include -I/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/include  -o CMakeFiles/cmTC_be0c7.dir/src.c.o -c /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_be0c7
+/autofs/nccs-svm1_sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/cmake-3.21.3-i6p4cvyr67r5c2tdenendysh56ampef7/bin/cmake -E cmake_link_script CMakeFiles/cmTC_be0c7.dir/link.txt --verbose=1
+/usr/bin/cc -rdynamic CMakeFiles/cmTC_be0c7.dir/src.c.o -o cmTC_be0c7   -L/autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64  -Wl,-rpath,/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib:/autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64 /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libpetsc.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libumfpack.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libklu.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcholmod.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libbtf.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libccolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuitesparseconfig.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu_dist.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/liblapack.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/libblas.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libparmetis.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libmetis.so /usr/lib64/libX11.so -lmpi_ibm_usempif08 -lmpi_ibm_usempi_ignore_tkr /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm_mpifh.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libgfortran.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libquadmath.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libstdc++.so /usr/lib64/libm.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so -lgcc_s /usr/lib64/libpthread.so /usr/lib64/libdl.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libumfpack.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libklu.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcholmod.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libbtf.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libccolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuitesparseconfig.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu_dist.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/liblapack.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/libblas.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libparmetis.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libmetis.so /usr/lib64/libX11.so -lmpi_ibm_usempif08 -lmpi_ibm_usempi_ignore_tkr /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm_mpifh.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libgfortran.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libquadmath.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libstdc++.so /usr/lib64/libm.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so -lgcc_s /usr/lib64/libpthread.so /usr/lib64/libdl.so 
+gmake[1]: Leaving directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+
+
+...and run output:
+Error: OMPI_COMM_WORLD_RANK is not set in environment like it should be.
+Error checking ibm license.
+
+Return value: 255
+Source file was:
+:q
+
+static const char help[] = "PETSc test program.";
+#include <petscts.h>
+int main(int argc,char *argv[]) {
+  PetscErrorCode ierr;
+  TS ts;
+
+  ierr = PetscInitialize(&argc,&argv,0,help);CHKERRQ(ierr);
+  ierr = TSCreate(PETSC_COMM_WORLD,&ts);CHKERRQ(ierr);
+  ierr = TSSetFromOptions(ts);CHKERRQ(ierr);
+  ierr = TSDestroy(&ts);CHKERRQ(ierr);
+  ierr = PetscFinalize();CHKERRQ(ierr);
+  return 0;
+}
+
+Performing C SOURCE FILE Test MULTIPASS_TEST_4_petsc_works_all failed with the following compile output:
+Change Dir: /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_0b15a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_0b15a.dir/build.make CMakeFiles/cmTC_0b15a.dir/build
+gmake[1]: Entering directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_0b15a.dir/src.c.o
+/usr/bin/cc -DMULTIPASS_TEST_4_petsc_works_all -I/autofs/nccs-svm1_home1/hsharma/GridPack/petsc/include -I/autofs/nccs-svm1_home1/hsharma/GridPack/petsc/arch-linux2-c-opt/include -I/sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/include  -o CMakeFiles/cmTC_0b15a.dir/src.c.o -c /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_0b15a
+/autofs/nccs-svm1_sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/cmake-3.21.3-i6p4cvyr67r5c2tdenendysh56ampef7/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0b15a.dir/link.txt --verbose=1
+/usr/bin/cc -rdynamic CMakeFiles/cmTC_0b15a.dir/src.c.o -o cmTC_0b15a   -L/autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64  -Wl,-rpath,/ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib:/autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64 /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libpetsc.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libumfpack.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libklu.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcholmod.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libbtf.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libccolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuitesparseconfig.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu_dist.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/liblapack.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/libblas.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libparmetis.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libmetis.so /usr/lib64/libX11.so -lmpi_ibm_usempif08 -lmpi_ibm_usempi_ignore_tkr /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm_mpifh.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libgfortran.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libquadmath.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libstdc++.so /usr/lib64/libm.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpiprofilesupport.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so -lgcc_s /usr/lib64/libpthread.so /usr/lib64/libdl.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libumfpack.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libklu.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcholmod.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libbtf.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libccolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcolamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libcamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libamd.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuitesparseconfig.a /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libsuperlu_dist.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/liblapack.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/netlib-lapack-3.9.1-t2a6tcso5tkezcjmfrqvqi2cpary7kgx/lib64/libblas.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libparmetis.so /ccs/home/hsharma/GridPack/petsc/arch-linux2-c-opt/lib/libmetis.so /usr/lib64/libX11.so -lmpi_ibm_usempif08 -lmpi_ibm_usempi_ignore_tkr /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm_mpifh.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libgfortran.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libquadmath.so /autofs/nccs-svm1_sw/summit/gcc/9.1.0-alpha+20190716/lib64/libstdc++.so /usr/lib64/libm.so /sw/summit/spack-envs/base/opt/linux-rhel8-ppc64le/gcc-9.1.0/spectrum-mpi-10.4.0.3-20210112-6jbupg3thjwhsabgevk6xmwhd2bbyxdc/lib/libmpi_ibm.so -lgcc_s /usr/lib64/libpthread.so /usr/lib64/libdl.so 
+gmake[1]: Leaving directory '/autofs/nccs-svm1_home1/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp'
+
+
+...and run output:
+Error: OMPI_COMM_WORLD_RANK is not set in environment like it should be.
+Error checking ibm license.
+
+Return value: 255
+Source file was:
+
+static const char help[] = "PETSc test program.";
+#include <petscts.h>
+int main(int argc,char *argv[]) {
+  PetscErrorCode ierr;
+  TS ts;
+
+  ierr = PetscInitialize(&argc,&argv,0,help);CHKERRQ(ierr);
+  ierr = TSCreate(PETSC_COMM_WORLD,&ts);CHKERRQ(ierr);
+  ierr = TSSetFromOptions(ts);CHKERRQ(ierr);
+  ierr = TSDestroy(&ts);CHKERRQ(ierr);
+  ierr = PetscFinalize();CHKERRQ(ierr);
+  return 0;
+}
+
+
+```
