@@ -53,7 +53,7 @@ cmake -Wdev --debug-trycompile \
 ```
 
 
-# Encountering following issue;
+# Encountering GridPack build issue;
 ```
 Performing C SOURCE FILE Test MULTIPASS_TEST_1_petsc_works_minimal failed with the following compile output:
 Change Dir: /ccs/home/hsharma/GridPack/src/GridPACK-3.4/src/build/CMakeFiles/CMakeTmp
