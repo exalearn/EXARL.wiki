@@ -28,6 +28,12 @@
 
 `module load gcc netlib-lapack cmake boost`
 
+-  All the Loaded module for the installation...
+```
+Currently Loaded Modules:
+  1) lsf-tools/2.0   3) darshan-runtime/3.3.0-lite   5) DefApps     7) gcc/9.1.0                        9) netlib-lapack/3.9.1  11) cmake/3.21.3
+  2) hsi/5.0.2.p5    4) xalt/1.2.1                   6) tmux/3.2a   8) spectrum-mpi/10.4.0.3-20210112  10) boost/1.77.0
+```
 - Install Global Array as instructed at [GridPack_GlobalArray](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=3.7.7%20PETSC_ARCH%3D%22%22%20test-,Global%20Arrays%2C%205.6.5,-The%20EPEL%20repository)
 
 - Follow first few steps of GridPack to create directory structure as instructed [here](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=make%0A%20%20%20make%20install-,GridPACK,-Obtain%20the%20GridPACK)
