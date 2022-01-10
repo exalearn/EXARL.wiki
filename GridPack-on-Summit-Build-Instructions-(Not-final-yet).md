@@ -32,8 +32,13 @@
 
 - Follow first few steps of GridPack to create directory structure as instructed [here](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=make%0A%20%20%20make%20install-,GridPACK,-Obtain%20the%20GridPACK)
 
-- Next Export PETSC environment variable.
-`export PETSC_ARCH=arch-linux2-c-opt`
+- Next Export PETSC environment variable. I have installed petsc inside GridPack folder. 
+
+```
+export PREFIX=$HOME/GridPack
+export PETSC_DIR=$PREFIX/petsc
+export PETSC_ARCH=arch-linux2-c-opt
+```
 
 - Now execute the cmake following
 ```
