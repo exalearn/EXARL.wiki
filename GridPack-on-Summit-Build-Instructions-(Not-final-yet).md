@@ -70,7 +70,18 @@ cmake -Wdev --debug-trycompile \
 cmake -Wdev --debug-trycompile \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:STRING="$BOOST_ROOT" \ -D PETSC_DIR:STRING="$PREFIX/petsc" \ -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \ -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \ -D MPIEXEC_MAX_NUMPROCS:STRING="2" \ -D GRIDPACK_TEST_TIMEOUT:STRING=400 \ -D CMAKE_INSTALL_PREFIX:PATH="$PREFIX" \ -D BUILD_SHARED_LIBS:BOOL=NO \ -D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \ -D GA_TEST_RUNS:BOOL=TRUE \ -D PARMETIS_TEST_RUNS:BOOL=TRUE \ -D MPIEXEC:STRING="jsrun" \  -D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \  -D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" ..
 ```
 
+- Now submit the make command
 
+```
+make
+```
+
+- Then the test command as 
+
+```
+make test
+```
+note that the test will fail 
 
 # Encountering GridPack build issue;
 ```
