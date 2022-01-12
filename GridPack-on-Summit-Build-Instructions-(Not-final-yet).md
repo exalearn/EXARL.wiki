@@ -44,6 +44,8 @@ Currently Loaded Modules:
 export PREFIX=$HOME/GridPack
 export PETSC_DIR=$PREFIX/petsc
 export PETSC_ARCH=arch-linux2-c-opt
+export GA_DIR=$HOME/GridPack
+export OMPI_COMM_WORLD_RANK=1
 ```
 
 - Now execute the cmake following
@@ -62,6 +64,12 @@ cmake -Wdev --debug-trycompile \
        -D BUILD_SHARED_LIBS:BOOL=NO \
        ..
 ```
+
+
+```
+cmake -Wdev --debug-trycompile \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:STRING="$BOOST_ROOT" \ -D PETSC_DIR:STRING="$PREFIX/petsc" \ -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \ -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \ -D MPIEXEC_MAX_NUMPROCS:STRING="2" \ -D GRIDPACK_TEST_TIMEOUT:STRING=400 \ -D CMAKE_INSTALL_PREFIX:PATH="$PREFIX" \ -D BUILD_SHARED_LIBS:BOOL=NO \ -D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \ -D GA_TEST_RUNS:BOOL=TRUE \ -D PARMETIS_TEST_RUNS:BOOL=TRUE \ -D MPIEXEC:STRING="jsrun" \  -D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \  -D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" ..
+```
+
 
 
 # Encountering GridPack build issue;
