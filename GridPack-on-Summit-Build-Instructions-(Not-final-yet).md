@@ -1,20 +1,48 @@
-# PETSC Installation instruction
-
 - allocate an interactive node:
 
 `bsub -Is -W 1:30 -nnodes 1 -P <projectID> $SHELL`
 
-- Load the module files (also needed cmake)
+# Module load
+```
+module load gcc cmake netlib-lapack boost tmux git
+```
+- Result:
+```
+Currently Loaded Modules:
+  1) lsf-tools/2.0   3) darshan-runtime/3.3.0-lite   5) DefApps     7) gcc/9.1.0    9) cmake/3.21.3                    11) netlib-lapack/3.9.1
+  2) hsi/5.0.2.p5    4) xalt/1.2.1                   6) tmux/3.2a   8) git/2.31.1  10) spectrum-mpi/10.4.0.3-20210112  12) boost/1.77.0
+```
 
-`module load gcc netlib-lapack cmake`
+# Install GA-Shared with following steps
+
+```
+mkdir GridPack
+export PREFIX=$HOME/GridPack
+cd GridPack
+mkdir GA_shared
+
+wget https://github.com/GlobalArrays/ga/releases/download/v5.8/ga-5.8.tar.gz
+
+./configure --with-mpi-ts --disable-f77 --without-blas --enable-cxx --enable-i4 --prefix="$PREFIX/GA_shared" --enable-shared 
+
+make 
+
+make install
+```
+
+# PETSC Installation instruction
+-  cd $PREFIX
+-  mkdir Petsc_shared
+- Git clone petsc here.
+`git clone https://gitlab.com/petsc/petsc.git`
 
 - Use petsc git repo with  maint-3.8 branch
 
 `git checkout maint-3.8`
 
-- build with:
+- build shared with:
 
-`python2 ./configure --with-blaslapack-dir=$OLCF_NETLIB_LAPACK_ROOT/lib64 --with-debugging=0 --with-scalar-type=complex --download-superlu=1 --with-fortran-kernels=1 --download-superlu_dist --download-metis=1  --download-parmetis=1  --download-suitesparse=1 COPTFLAGS='-g -fast' CXXOPTFLAGS='-g -fast' FOPTFLAGS='-g -fast'`
+`python2 ./configure --with-shared-libraries --with-blaslapack-dir=$OLCF_NETLIB_LAPACK_ROOT/lib64 --with-debugging=0 --with-scalar-type=complex --download-superlu=1 --with-fortran-kernels=1 --download-superlu_dist --download-metis=1  --download-parmetis=1  --download-suitesparse=1 COPTFLAGS='-g -fast' CXXOPTFLAGS='-g -fast' FOPTFLAGS='-g -fast'`
 
 `make all`
 
@@ -42,9 +70,9 @@ Currently Loaded Modules:
 
 ```
 export PREFIX=$HOME/GridPack
-export PETSC_DIR=$PREFIX/petsc
+export PETSC_DIR=$PREFIX/Petsc_shared/petsc
 export PETSC_ARCH=arch-linux2-c-opt
-export GA_DIR=$HOME/GridPack
+export GA_DIR=$PREFIX/GA_shared
 export OMPI_COMM_WORLD_RANK=1
 ```
 
@@ -68,6 +96,12 @@ cmake -Wdev --debug-trycompile \
 
 ```
 cmake -Wdev --debug-trycompile \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:STRING="$BOOST_ROOT" \ -D PETSC_DIR:STRING="$PREFIX/petsc" \ -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \ -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \ -D MPIEXEC_MAX_NUMPROCS:STRING="2" \ -D GRIDPACK_TEST_TIMEOUT:STRING=400 \ -D CMAKE_INSTALL_PREFIX:PATH="$PREFIX" \ -D BUILD_SHARED_LIBS:BOOL=NO \ -D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \ -D GA_TEST_RUNS:BOOL=TRUE \ -D PARMETIS_TEST_RUNS:BOOL=TRUE \ -D MPIEXEC:STRING="jsrun" \  -D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \  -D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" ..
+```
+
+- Shared
+
+```
+cmake -Wdev --debug-trycompile \ -D BUILD_SHARED_LIBS:BOOL=TRUE \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:STRING="$BOOST_ROOT" \ -D PETSC_DIR:STRING="$PREFIX/Petsc_shared/petsc" \ -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \ -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \ -D MPIEXEC_MAX_NUMPROCS:STRING="2" \ -D GRIDPACK_TEST_TIMEOUT:STRING=400 \ -D CMAKE_INSTALL_PREFIX:PATH="$PREFIX" \  -D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \ -D GA_TEST_RUNS:BOOL=TRUE \ -D PARMETIS_TEST_RUNS:BOOL=TRUE \ -D MPIEXEC:STRING="jsrun" \  -D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \  -D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" ..
 ```
 
 - Now submit the make command
