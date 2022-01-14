@@ -105,7 +105,15 @@ cmake -Wdev --debug-trycompile \ -D CMAKE_INSTALL_PREFIX:PATH=$PREFIX/src/GridPA
 ```
 
 ```
-export PREFIX=$HOME/GridPack && export GRIDPACK_DIR=$PREFIX/GridPack
+export PREFIX=$HOME/GridPack && export GRIDPACK_DIR=$PREFIX/GridPack && export OMPI_COMM_WORLD_RANK=1
+
+pip install xmltodict 
+conda install numpy
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$OMPI_DIR/lib 
+export LD_LIBRARY_PATH=$OLCF_NETLIB_LAPACK_ROOT/lib64:$PATH
+
+jsrun -n1 -a 1 -c 1 -g1 hadrec.py input_tamu500_step005.xml > log.hadrec_test 2>&1
 ```
 
 - Now submit the make command
