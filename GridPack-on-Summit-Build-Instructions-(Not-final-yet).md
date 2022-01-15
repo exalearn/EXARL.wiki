@@ -4,9 +4,10 @@
 
 # Module load
 ```
-module load gcc cmake netlib-lapack boost tmux git
+module load gcc cmake netlib-lapack boost tmux git 
 ```
-- Result:
+
+- Result of module load:
 ```
 Currently Loaded Modules:
   1) lsf-tools/2.0   3) darshan-runtime/3.3.0-lite   5) DefApps     7) gcc/9.1.0    9) cmake/3.21.3                    11) netlib-lapack/3.9.1
@@ -15,58 +16,74 @@ Currently Loaded Modules:
 
 # Install GA-Shared with following steps
 
-```
-mkdir GridPack
-export PREFIX=$HOME/GridPack
-cd GridPack
-mkdir GA_shared
+1. `mkdir GridPack`
+2. `export PREFIX=$HOME/GridPack`
+3. `cd GridPack`
+4. `mkdir GA_shared`
+5. `wget https://github.com/GlobalArrays/ga/releases/download/v5.8/ga-5.8.tar.gz`
+6. `./configure --with-mpi-ts --disable-f77 --without-blas --enable-cxx --enable-i4 --prefix="$PREFIX/GA_shared" --enable-shared` 
+7.  `make` 
+8. `make install`
 
-wget https://github.com/GlobalArrays/ga/releases/download/v5.8/ga-5.8.tar.gz
-
-./configure --with-mpi-ts --disable-f77 --without-blas --enable-cxx --enable-i4 --prefix="$PREFIX/GA_shared" --enable-shared 
-
-make 
-
-make install
-```
 
 # PETSC Installation instruction
--  cd $PREFIX
--  mkdir Petsc_shared
-- Git clone petsc here.
-`git clone https://gitlab.com/petsc/petsc.git`
 
+1. `cd $PREFIX`
+2. `mkdir Petsc_shared`
+3. Git clone petsc here: `git clone https://gitlab.com/petsc/petsc.git`
 - Use petsc git repo with  maint-3.8 branch
-
-`git checkout maint-3.8`
+4. `git checkout maint-3.8`
 
 - build shared with:
+5. `python2 ./configure --with-shared-libraries --with-blaslapack-dir=$OLCF_NETLIB_LAPACK_ROOT/lib64 --with-debugging=0 --with-scalar-type=complex --download-superlu=1 --with-fortran-kernels=1 --download-superlu_dist --download-metis=1  --download-parmetis=1  --download-suitesparse=1 COPTFLAGS='-g -fast' CXXOPTFLAGS='-g -fast' FOPTFLAGS='-g -fast'`
 
-`python2 ./configure --with-shared-libraries --with-blaslapack-dir=$OLCF_NETLIB_LAPACK_ROOT/lib64 --with-debugging=0 --with-scalar-type=complex --download-superlu=1 --with-fortran-kernels=1 --download-superlu_dist --download-metis=1  --download-parmetis=1  --download-suitesparse=1 COPTFLAGS='-g -fast' CXXOPTFLAGS='-g -fast' FOPTFLAGS='-g -fast'`
-
-`make all`
+6. `make all`
 
 # GridPack Installation  
 
-- Request for an interactive node
+1. `cd $PREFIX`
 
-`bsub -Is -W 0:30 -nnodes 1 -P <projectID> $SHELL`
+2. `mkdir src && cd src`
 
--  Load following modules.
+3. Clone the GridPACK and make sure it is master branch
+    `git clone https://github.com/GridOPTICS/GridPACK.git`
 
-`module load gcc netlib-lapack cmake boost`
+5. `cd src && mkdir build`
 
--  All the Loaded module for the installation...
+6. Create a script and save it as `Install_gridpack.sh` with following inputs
+
 ```
-Currently Loaded Modules:
-  1) lsf-tools/2.0   3) darshan-runtime/3.3.0-lite   5) DefApps     7) gcc/9.1.0                        9) netlib-lapack/3.9.1  11) cmake/3.21.3
-  2) hsi/5.0.2.p5    4) xalt/1.2.1                   6) tmux/3.2a   8) spectrum-mpi/10.4.0.3-20210112  10) boost/1.77.0
+#!/bin/bash
+
+export PREFIX=$HOME/GridPack
+export OMPI_COMM_WORLD_RANK=1
+
+cmake -Wdev --debug-trycompile \
+-D CMAKE_INSTALL_PREFIX:PATH=$PREFIX/GridPack \
+-D BUILD_SHARED_LIBS:BOOL=TRUE \
+-D USE_PROGRESS_RANKS:BOOL=OFF \
+-D PETSC_DIR:STRING="$PREFIX/Petsc_shared/petsc" \
+-D PETSC_ARCH=arch-linux2-c-opt \
+-D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \
+-D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \
+-D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \
+-D MPIEXEC_MAX_NUMPROCS:STRING="2" \
+-D GRIDPACK_TEST_TIMEOUT:STRING=400 \
+-D GA_TEST_RUNS:BOOL=TRUE \
+-D PARMETIS_TEST_RUNS:BOOL=TRUE \
+-D MPIEXEC:STRING="/sw/summit/xalt/1.2.1/bin/jsrun" \
+-D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \
+-D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" \
+-D GA_DIR=$PREFIX/GA_shared \
+-D BOOST_ROOT:STRING="$BOOST_ROOT" \
+-D Boost_NO_BOOST_CMAKE=TRUE \
+-D Boost_NO_SYSTEM_PATHS=TRUE \
+-D Boost_LIBRARY_DIRS:FILEPATH="$BOOST_ROOT"/lib \
+..
 ```
-- Install Global Array as instructed at [GridPack_GlobalArray](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=3.7.7%20PETSC_ARCH%3D%22%22%20test-,Global%20Arrays%2C%205.6.5,-The%20EPEL%20repository)
 
-- Follow first few steps of GridPack to create directory structure as instructed [here](https://www.gridpack.org/wiki/index.php/Building_on_CentOS7#:~:text=make%0A%20%20%20make%20install-,GridPACK,-Obtain%20the%20GridPACK)
 
-- Next Export PETSC environment variable. I have installed petsc inside GridPack folder. 
+- Create a shell Create a I PETSC environment variable. I have installed petsc inside GridPack folder. 
 
 ```
 export PREFIX=$HOME/GridPack
@@ -102,6 +119,24 @@ cmake -Wdev --debug-trycompile \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:
 
 ```
 cmake -Wdev --debug-trycompile \ -D CMAKE_INSTALL_PREFIX:PATH=$PREFIX/src/GridPACK/src/build \ -D BUILD_SHARED_LIBS:BOOL=TRUE \ -D USE_PROGRESS_RANKS:BOOL=OFF \ -D BOOST_ROOT:STRING="$BOOST_ROOT" \ -D PETSC_DIR:STRING="$PREFIX/Petsc_shared/petsc" \ -D MPI_CXX_COMPILER:STRING="$OMPI_DIR/bin/mpicxx" \ -D MPI_C_COMPILER:STRING="$OMPI_DIR/bin/mpicc" \ -D MPIEXEC_MAX_NUMPROCS:STRING="2" \ -D GRIDPACK_TEST_TIMEOUT:STRING=400 \  -D PETSC_EXECUTABLE_RUNS:BOOL=TRUE \ -D GA_TEST_RUNS:BOOL=TRUE \ -D PARMETIS_TEST_RUNS:BOOL=TRUE \ -D MPIEXEC:STRING="jsrun" \  -D MPIEXEC_NUMPROC_FLAG:STRING="-n 1" \  -D MPIEXEC_PREFLAGS:STRING="-a 1 -j 1 -g 1" ..
+```
+
+
+
+
+
+
+
+
+
+
+4. Load the python module: `module load python/3.7-anaconda3`
+
+Result of module load;
+```
+Currently Loaded Modules:
+  1) lsf-tools/2.0   3) darshan-runtime/3.3.0-lite   5) DefApps                7) gcc/9.1.0      9) netlib-lapack/3.9.1             11) boost/1.77.0
+  2) hsi/5.0.2.p5    4) xalt/1.2.1                   6) python/3.7-anaconda3   8) cmake/3.21.3  10) spectrum-mpi/10.4.0.3-20210112  12) tmux/3.2a
 ```
 
 ```
