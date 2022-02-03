@@ -10,7 +10,7 @@ The source/usage directory contains hand-written docs, and they are referenced i
 
 ## Generated documentation
 
-We generate documentation from in-code docstrings, and this is handled automatically by Sphinx (either with AutoDoc or AutoAPI). In-code docstrings should be done in numpy style, see the code itself for examples (candlelib in general has lots of docstring examples). 
+We generate documentation from in-code docstrings, and this is handled automatically by Sphinx (either with AutoDoc or AutoAPI). In-code docstrings should be done in numpy style, see the code itself for examples (candlelib in general has lots of docstring examples). For more on the numpy style, see this link: https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html
 
 ## Building documentation
 
