@@ -6,7 +6,7 @@ On the development branch, there is a docs/ directory at the top level. Within t
 
 ## Hand-written documentation
 
-The source/usage directory contains hand-written docs, and they are referenced in source/index.rst. If you choose to add another hand-written doc, place it in source/usage and edit index.rst so it appears in the appropriate place. 
+The source/usage directory contains hand-written docs, and they are referenced in source/index.rst. If you choose to add another hand-written doc, place it in source/usage and edit index.rst so it appears in the appropriate place. For more on formatting your hand-written docs, see this link: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
 
 ## Generated documentation
 
