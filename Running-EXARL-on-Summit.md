@@ -1,5 +1,8 @@
 # Computing Environment Instructions for Summit
 
+## Method 0: Use the build script
+`bash setup/build_exarl.sh`
+
 ## Method 1: Useful for quickstart. Here you clone a pre-built conda environment.
 ### Step 1: Source the script to load modules and set environment variables
 `source /ccs/proj/ast153/ExaLearn/set_summit_env.sh` \
