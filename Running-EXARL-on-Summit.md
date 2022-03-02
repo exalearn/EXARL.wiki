@@ -17,6 +17,7 @@ If you need to install additional dependencies, install them in your local copy 
 ## Method 2: Manually create a conda environment
 ### Module loading
 module purge \
+module load spectrum-mpi/10.4.0.3-20210112 \
 module load cuda/11.0.3 \
 module load open-ce/1.4.0-py37-0 \
 module load git-lfs
@@ -41,9 +42,19 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
 cd ../ExaRL \
 vi setup.py ==> delete gym (otherwise the unedited gym version will be pulled …)(could skip) \
 pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit \
-​\
-export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \ --->
-pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit
+​\ 
+export PYTHONPATH=/ccs/home/<user>/path/to/ExaRL/gym:$PYTHONPATH \
+pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit --->
+### Install additional dependencies using conda
+```
+conda install numba \
+conda install -c conda-forge matplotlib \
+pip install plotille\
+'''
+### Add EXARL to python path
+```
+export PYTHONPATH=<EXARL top level dir>:$PYTHONPATH \
+```
 
 ### Building mpi4py (Optional, if conda install of mpi4py doesn't work. Recommended: run `module load spectrum-mpi/10.4.0.3-20210112`)
 wget https://github.com/mpi4py/mpi4py/archive/3.0.3.tar.gz \
