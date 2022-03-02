@@ -31,8 +31,8 @@ and clone the exarl repository \
 conda create --name exarl_summit --clone open-ce-1.4.0-py37-0
 conda activate exarl_summit 
 ```
-### Install python libraries
-<!--- python -m pip install plotly
+<!--- ### Install python libraries
+python -m pip install plotly
 
 ### customize gym library for Summit
 cd .. \
