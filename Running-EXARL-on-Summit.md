@@ -16,19 +16,21 @@ If you need to install additional dependencies, install them in your local copy 
 
 ## Method 2: Manually create a conda environment
 ### Module loading
-module purge \
-module load spectrum-mpi/10.4.0.3-20210112 \
-module load cuda/11.0.3 \
-module load open-ce/1.4.0-py37-0 \
+```
+module purge
+module load spectrum-mpi/10.4.0.3-20210112
+module load cuda/11.0.3
+module load open-ce/1.4.0-py37-0
 module load git-lfs
-
+```
 and clone the exarl repository \
 `git clone --recursive https://github.com/exalearn/EXARL.git`
 
 ### Clone the IBM CE environment
-conda create --name exarl_summit --clone open-ce-1.4.0-py37-0 \
+```
+conda create --name exarl_summit --clone open-ce-1.4.0-py37-0
 conda activate exarl_summit 
-
+```
 ### Install python libraries
 <!--- python -m pip install plotly
 
