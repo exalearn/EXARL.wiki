@@ -55,7 +55,7 @@ pip install -e ./ --prefix /ccs/home/$USER/.conda/envs/exarl_summit --->
 conda install numba
 conda install -c conda-forge matplotlib
 pip install plotille
-pip install gym
+pip install gym==0.17.1
 ```
 ### Add EXARL to python path
 `export PYTHONPATH=<EXARL top level dir>:$PYTHONPATH`
