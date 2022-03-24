@@ -1,0 +1,5 @@
+* Here is a link to a page with an explanation of the hyperparameter scripts I'm using: [https://github.com/radical-cybertools/radical.pilot/discussions/2549](https://github.com/radical-cybertools/radical.pilot/discussions/2549) 
+* That page discusses how it works in a trivial pytorch example, and what I'm doing in the Exarl case is only slightly different. There is a different batch script template and a different jupyter notebook that I use to explore the results. 
+* I am attaching the files that show how I use with EXARL here:
+[hyperparam.zip](https://github.com/exalearn/EXARL/files/8344620/hyperparam.zip) (These files are also available in the powerGridEnv repo that several of us are on)
+* Long story short, I launch the jobs like `python ~/launcher/launch.py --params ~/powerGridEnv/scripts/params.yaml --script ~/powerGridEnv/scripts/exarl.sh --outdir .` and then one everything is finished the results can be explored using the `status-example.ipynb`  notebook. You can take a look at the provided notebook to get an idea.
