@@ -2,7 +2,7 @@
 
     git clone --recursive https://github.com/exalearn/EXARL.git
     cd EXARL
-    git checkout develop # assuming you are doing development
+    git checkout develop # assuming you want the latest development version
 
 ## Set up environment
 
