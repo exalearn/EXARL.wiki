@@ -14,8 +14,8 @@ conda create --name exarl
 
 ## Install dependencies
 ```
-conda install -c anaconda tensorflow-gpu
-conda install -c conda-forge mpi4py gym ase lmfit scikit-learn pandas numba pybind11 pytest
+conda install -c anaconda tensorflow-gpu -y
+conda install -c conda-forge mpi4py gym ase lmfit scikit-learn pandas numba pybind11 pytest flake8 -y
 pip install plotille
 ```
 
