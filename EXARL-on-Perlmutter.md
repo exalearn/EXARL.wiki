@@ -9,7 +9,7 @@ git clone --recursive https://github.com/exalearn/EXARL.git
 
 ## Create a conda environment
 ```
-conda create --name exarl
+conda create --name exarl python=3.7
 ```
 
 ## Install dependencies
