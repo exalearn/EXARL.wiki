@@ -18,6 +18,39 @@ source module_csh
   6) cray-mpich/7.7.10                                14) gni-headers/5.0.12.0-7.0.1.1_6.46__g3b1768f.ari  22) boost/1.69.0
   7) gcc/8.3.0                                        15) xpmem/2.2.20-7.0.1.1_4.28__g0475745.ari          23) cmake/3.21.3
   8) craype/2.6.2                                     16) job/2.2.4-7.0.1.1_3.55__g36b56f4.ari             24) git/2.21.0
+
+#### build_csh
+```
+rm -rf CMake*
+
+export BOOST_DIR=/usr/common/software/boost/1.69.0/gnu/haswell
+export LD_LIBRARY_PATH=$BOOST_DIR/lib:$LD_LIBRARY_PATH
+export CMAKE_PREFIX_PATH=$BOOST_DIR/:$CMAKE_PREFIX_PATH
+export BOOST_ROOT=$BOOST_DIR
+export BOOST_INC=$BOOST_DIR/include
+export BOOST_LIB=$BOOST_DIR/lib
+
+CFLAGS='-L/opt/cray/xpmem/default/lib64 -lxpmem -L/opt/cray/ugni/default/lib64 -lugni -L/opt/cray/udreg/default/lib64 -ludreg -L/opt/cray/pe/pmi/default/lib64 -lpmi' \
+cmake -Wdev \
+-D BOOST_ROOT:STRING='/usr/common/software/boost/1.69.0/gnu/haswell' \
+-D CMAKE_TOOLCHAIN_FILE:STRING=$HOME/gpbuild/GridPACK/src/build/ToolChain.cmake \
+-D PETSC_DIR:STRING="$HOME/gpbuild/petsc-3.7.6" \
+-D PETSC_ARCH:STRING='cori-gnu-cxx-complex-opt' \
+-D BUILD_GA:BOOL=ON \
+-D GA_INFINIBAND:BOOL=ON \
+-D CMAKE_INSTALL_PREFIX:PATH="$HOME/gpbuild/GridPACK/src/gridpack-install" \
+-D BUILD_SHARED_LIBS:BOOL=ON \
+-D MPI_CXX_COMPILER:STRING='CC' \
+-D MPI_C_COMPILER:STRING='cc' \
+-D MPIEXEC:STRING='srun' \
+-D CHECK_COMPILATION_ONLY:BOOL=true \
+-D ENABLE_CRAY_BUILD:BOOL=true \
+-D USE_PROGRESS_RANKS:BOOL=false \
+-D CMAKE_BUILD_TYPE:STRING='RELWITHDEBINFO' \
+-D CMAKE_VERBOSE_MAKEFILE:STRING=TRUE \
+..
+```
+
 ```
 ### 1. PETSc
 ```
@@ -540,7 +573,6 @@ See the commit `66bcbcc7a2f1777dcc308d966cc6d35677e09efd` of this repository for
 cd ~/powerGridEnv/cori
 sbatch test_32.sh
 ```
-
 
 ## References
 1. Official GridPACK docs: https://www.gridpack.org/wiki/index.php/How_to_Build_GridPACK
