@@ -31,7 +31,7 @@ python2 reconfigure-cori-gnu-cxx-complex-opt.py
 make all
 ```
 
-#### build_csh
+#### Modify build_csh script in Gridpack directory to update the library paths
 
 
 ```
