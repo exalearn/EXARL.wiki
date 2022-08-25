@@ -18,9 +18,17 @@ source module_csh
   6) cray-mpich/7.7.10                                14) gni-headers/5.0.12.0-7.0.1.1_6.46__g3b1768f.ari  22) boost/1.69.0
   7) gcc/8.3.0                                        15) xpmem/2.2.20-7.0.1.1_4.28__g0475745.ari          23) cmake/3.21.3
   8) craype/2.6.2                                     16) job/2.2.4-7.0.1.1_3.55__g36b56f4.ari             24) git/2.21.0
+```
+### 1. GA build
+```
+cd ~/gpbuild/ga-5.8.1/
+mkdir GA_shared
+./configure --with-mpi-ts --disable-f77 --without-blas --enable-cxx --enable-i4 --prefix="$HOME/gpbuild/GA_shared" --enable-shared
+make
+make install
 
 ```
-### 1. PETSc
+### 2. PETSc
 ```
 cd ~/gpbuild/petsc-3.7.6
 make clean
@@ -66,7 +74,7 @@ cmake -Wdev \
 ```
 
 
-### 2. GridPACK
+### 3. GridPACK
 ```
 cd $HOME/gpbuild/GridPACK/src/build
 rm -rf ../gridpack-install
