@@ -26,7 +26,6 @@ mkdir GA_shared
 ./configure --with-mpi-ts --disable-f77 --without-blas --enable-cxx --enable-i4 --prefix="$HOME/gpbuild/GA_shared" --enable-shared
 make
 make install
-
 ```
 ### 2. PETSc
 ```
