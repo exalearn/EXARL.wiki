@@ -89,7 +89,7 @@ rm -rf *.so
 rm -rf gridpack_hadrec.egg-info/
 python setup.py build
 mkdir $GRIDPACK_DIR/lib/python
-PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.egg:${PYTHONPATH}"
+PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
 export PYTHONPATH
 python setup.py install --home="$GRIDPACK_DIR"
 ```
