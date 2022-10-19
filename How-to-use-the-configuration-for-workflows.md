@@ -51,15 +51,15 @@ The following is an exploration uses cartpole and three versions of DQN using th
 All of the results presented converged with a rolling reward of 100.  We present a subset of the following configuration.  
 The configurations plotted includes all of the batch sizes and ranks.
 
-<img width="859" alt="Screen Shot 2022-10-19 at 4 21 35 PM" src="https://user-images.githubusercontent.com/22860773/196822552-867709bd-c482-4ac1-aa1c-79993b73d8bc.png">
+<img width="1055" alt="Screen Shot 2022-10-19 at 4 39 02 PM" src="https://user-images.githubusercontent.com/22860773/196824441-71573023-cc80-4b8e-9180-af53cf804cbc.png">
 
-<img width="1154" alt="Screen Shot 2022-10-19 at 4 22 12 PM" src="https://user-images.githubusercontent.com/22860773/196822598-f2c0466b-f298-4646-a043-2ed0bb1198af.png">
+<img width="1062" alt="Screen Shot 2022-10-19 at 4 38 16 PM" src="https://user-images.githubusercontent.com/22860773/196824459-7978cb4d-70fe-4ad2-84db-56088d3de934.png">
 
 An interesting conclusion, we see from the data is that there are some cases where training less often can lead to increased number of episodes, but reduce overall training time.  This trade-off however bottoms out at a certain point, where the number of episodes increases the overall time or is even not able to converge to the maximum reward.  The opposite is also visible when the train_frequency and batch_step_frequency is set to 1.  In this case the total number of models is equal to episodes * steps require the synchronization and the most total time.
 
 We parse this data a little further to explore how this behavior occurs when we change the number of actors (while maintaining a single learner).
 
-<img width="1154" alt="Screen Shot 2022-10-19 at 4 22 40 PM" src="https://user-images.githubusercontent.com/22860773/196822642-c38ce662-38cd-4626-9f7e-59e1178ed606.png">
+<img width="959" alt="Screen Shot 2022-10-19 at 4 39 28 PM" src="https://user-images.githubusercontent.com/22860773/196824481-18f74016-697e-4481-a76b-3054837d0a54.png">
 
 Here, we see this trend continues as we scale the number of actors.
 
