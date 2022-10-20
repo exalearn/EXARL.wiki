@@ -49,7 +49,7 @@ The following is an exploration uses cartpole and three versions of DQN using th
 - episode block [False True]
 
 All of the results presented converged with a rolling reward of 100.  We present a subset of the following configuration.  
-The configurations plotted includes all of the batch sizes and ranks.
+The configurations plotted includes all of the batch sizes and ranks.  These results were collected on PNNL's Bluesky system.
 
 <img width="1055" alt="Screen Shot 2022-10-19 at 4 39 02 PM" src="https://user-images.githubusercontent.com/22860773/196824441-71573023-cc80-4b8e-9180-af53cf804cbc.png">
 
