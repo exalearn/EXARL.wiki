@@ -5,7 +5,7 @@ Several algorithms have different requirements on how often to collect experienc
 # Batch and Model Configuration Variables
 The following variables are configurable within the JSON files.
 
-- batch_step_frequency : Int - This scales how often an agent will send its experiences back to the learner.  When this is set to 1, at each step a batch is sent to the learner.  When a batch is received by the learner, it will immediately train on that batch of data.  
+- batch_step_frequency : Int - This scales how often an agent will send its experiences back to the learner.  When this is set to 1, at each environment step a batch is sent to the learner.  When a batch is received by the learner, it will immediately train on that batch of data.  
 
 > - As an example, if the sync learner with a batch_step_frequency of 1, the total number of times trained should be episodes * steps (assuming not convergence cutoff).  
 > - When set > 1, the agent will send every batch_set_frequency steps until the episode is finished.  An agent will always send its data when the episode is finished and the batch_step_frequency > 1.  
