@@ -11,7 +11,8 @@ The following variables are configurable within the JSON files.
 > - When set > 1, the agent will send every batch_set_frequency steps until the episode is finished.  An agent will always send its data when the episode is finished and the batch_step_frequency > 1.  
 > - To set the batch_step_frequency to the total number of steps, set batch_step_frequency to -1.
 
-- batch_episode_frequency : Int - This is used to create rollouts.  In this case, we scale how often an agent sends data back to the learner when an episode is complete.  Each agent will run batch_episode_frequency number of episodes before sending data back to the learner.  The learner will train on each batch it receives when it receives it.  When the batch_episode_frequency > 1, the batch_step_frequency is ignored.
+- batch_episode_frequency : Int - This is used to create rollouts.  In this case, we scale how often an agent sends data back to the learner when an episode is complete.  Each agent will run batch_episode_frequency number of episodes before sending data back to the learner.  The learner will train on each batch it receives when it receives it.  
+> - When the batch_episode_frequency > 1, the batch_step_frequency is ignored.
 
 - episode_block : Bool - This is an attempt to simulate on-policy learning.  When set to true, the learner will block until it has received a batch of data from each agent.  The learner will call train on each batch individually, but the model will not be propagated until the all batches have been processed.
 
