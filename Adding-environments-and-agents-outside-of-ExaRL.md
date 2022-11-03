@@ -182,3 +182,14 @@ try:
 except:
     print("Could not register external env with gym!")
 ```
+
+## Running your new agent/env
+We have added new flags to enable running external agents/envs:
+
+* load_agent_module - this will have exarl import an agent calling the agent's __init__.py file adding it to the exarl registry
+* load_agent_path - this path is added to the path to search for python agent modules
+* load_env_module - this will have exarl import an env calling the env's __init__.py file adding it to the gym registry
+* load_env_path - this path is added to the path to search for python env modules
+
+There are three options to run a new agent/env that is outside the repository:
+1. Install new module - when the module is 
