@@ -202,3 +202,13 @@ srun -N 1 -n 1 python exarl/driver --load_agent_path ../outer_agent_module --loa
 
 srun -N 1 -n 1 python exarl/driver --load_env_path ../outer_env_module --load_env_module outer_env_module --env OUTER-ENV-v0 --n_episodes 100 --n_steps 100
 ```
+
+## Configuration Path
+Exarl looks for configuration paths in several places.  We list priority of where exarl looks.  This includes a new flag (i.e. --config_path).
+1. --config_path - This is a command line option that points to a dir replacing exarl/config.  To find agent, env, or model configs they must have the same directory path as if they were in exarl/config.  This is the same as the outer_agent/env examples above.
+2. --load_agent/env_paths - This path is only searched when looking for the corresponding agent/env configs.  That is this path be searched for learner_cfg.json.
+3. <current working directory>/exarl/config - This is why many run the driver from this directory.
+4. ~/.exarl/config - If exarl is in the home path.
+5. <site-packages dir>/exarl/config - If exarl is installed as a package.
+
+It is worthwhile to note this is the order in which we search for all configuration file individually, meaning if the config_path is used and the configurations in that dir tree will take precedence over the rest.
