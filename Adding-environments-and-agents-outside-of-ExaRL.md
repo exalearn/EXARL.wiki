@@ -2,7 +2,7 @@ The objective of this entry is to present how to add new environments and agents
 
 ## Adding to the repository
 The current process is to add the new env/agent python file to the the appropriate env/agent vault.
-
+```
 📦exarl
  ┣ 📂agents
  ┃ ┣ 📂agent_vault
@@ -38,3 +38,4 @@ The current process is to add the new env/agent python file to the the appropria
  ┃ ┗ 📜__init__.py
  ┣ 📂...
  ┗ 📜__init__.py
+```
