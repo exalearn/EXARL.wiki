@@ -162,7 +162,7 @@ try:
 except:
     print("Could not register external agent with ExaRL!")
 ```
-The configuration file can reside in the module directory in a file tree as if it were in exarl/config.  That is exarl will look for an agent configuration file in _module-path_/agent_cfg and model configuration in _model-path_/model_cfg.
+The configuration file can reside in the module directory in a file tree as if it were in exarl/config.  That is, exarl will look for an agent configuration file in _module-path_/agent_cfg and model configuration in _model-path_/model_cfg.
 
 To create external envs follows similarly:
 ```
@@ -172,7 +172,7 @@ To create external envs follows similarly:
  ┣ 📜__init__.py
  ┗ 📜outer_env.py
 ```
-The __init__.py file follows:
+The __init__.py file follows.  Notice how we add to the gym registry as opposed to the exarl agent register.
 ```python
 # outer_env_module/__init__.py
 try:
