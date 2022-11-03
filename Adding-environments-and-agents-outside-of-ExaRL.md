@@ -191,5 +191,14 @@ We have added new flags to enable running external agents/envs:
 * load_env_module - this will have exarl import an env calling the env's __init__.py file adding it to the gym registry
 * load_env_path - this path is added to the path to search for python env modules
 
-There are three options to run a new agent/env that is outside the repository:
-1. Install new module - when the module is 
+There are three options to run a new agent/env that is outside the repository using these flags:
+1. Install new module - when the module is installed only load_agent/env_module is required since the module is installed.
+2. Put new module in the same directory as exarl and run from this dir - in this case only load_agent/env_module is required since python will pick up modules in the current dir.
+3. Specify both the module and the path - this case allows the most flexibility as the module doesn't have to be installed or in any particular dir.
+
+The following is an example command line using option 3:
+```
+srun -N 1 -n 1 python exarl/driver --load_agent_path ../outer_agent_module --load_agent_module outer_agent_module --agent OUTER-AGENT-v0 --n_episodes 100 --n_steps 100
+
+srun -N 1 -n 1 python exarl/driver --load_env_path ../outer_env_module --load_env_module outer_env_module --env OUTER-ENV-v0 --n_episodes 100 --n_steps 100
+```
