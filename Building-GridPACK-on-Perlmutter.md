@@ -15,7 +15,6 @@ cp mpi.jam boost_1_80_0/tools/build/src/tools/mpi.jam
 cd boost_1_80_0
 ./bootstrap.sh  --with-libraries=mpi --prefix=$HOME/gpbuildpm
 cp ../project-config.jam project-config.jam
-
 ./b2 --debug-configuration --debug-building -d+2 2>&1 | tee  output.txt
 cd libs/mpi/build
 ../../../b2 --debug-building -d+2 --debug-configuration 2>&1 | tee output.txt
