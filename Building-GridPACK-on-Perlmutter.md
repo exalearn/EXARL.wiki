@@ -19,6 +19,15 @@ cp ../project-config.jam project-config.jam
 cd libs/mpi/build
 ../../../b2 --debug-building -d+2 --debug-configuration 2>&1 | tee output.txt
 cd ../../../
+cd libs/random/build
+../../../b2 --debug-building -d+2 --debug-configuration 2>&1 | tee output.txt
+cd ../../../
+cd libs/filesystem/build
+../../../b2 --debug-building -d+2 --debug-configuration 2>&1 | tee output.txt
+cd ../../../
+cd libs/system/build
+../../../b2 --debug-building -d+2 --debug-configuration 2>&1 | tee output.txt
+cd ../../../
 ./b2 install | tee output.txt
 ```
 ### 1. GlobalArrays
