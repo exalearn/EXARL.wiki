@@ -57,8 +57,21 @@ chmod +x build_csh
 make PETSC_DIR=/global/u2/t/tflynn/gpbuildpm/petsc-3.18.1 PETSC_ARCH=pm all
 ```
 ### 3. GridPACK
-TODO
-
+```
+cd ~/gpbuildpm
+module load gpu
+module load cmake
+module load python
+mkdir GridPACK/src/build
+cp build_csh_gridpack GridPACK/src/build/build_csh
+cp ToolChain.cmake GridPACK/src/build/
+cd GridPACK/src/build
+# Update paths in build_csh
+make clean
+./build_csh
+make
+make install
+```
 ### 3. GridPACK Python Wrapper
 TODO
 
@@ -78,7 +91,7 @@ I am process 2 of 4.
 I am process 0 of 4.
 I am process 3 of 4.
 ```
-### PETSc (seems to be working)
+### PETSc
 ```
 salloc -C gpu --qos debug -N 1 -t 10 -c 4  -A m3363
 module load gpu
@@ -109,8 +122,41 @@ salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
 make check MPIEXEC="srun -n 2"
 (most tests pass, some fail)
 ```
-### GridPACK (seems to be working)
-TODO
+### GridPACK
+```
+salloc -C cpu --qos debug -N 1 -t 10 -c 4  -A m3363
+module load gpu
+module load cmake
+module load python
+export PETSC_DIR=$HOME/gpbuildpm/petsc-3.18.1/
+export PETSC_ARCH=pm
+cd ~/gpbuildpm/GridPACK/src/build/applications/powerflow
+srun -n 3 pf.x input_118.xml
+
+GridPACK math module configured on 3 processors
+
+Maximum number of iterations: 50
+
+Convergence tolerance: 0.000001
+0: I have 49 buses and 63 branches
+1: I have 53 buses and 70 branches
+2: I have 42 buses and 59 branches
+ repeat time = 1 
+
+----------test Iteration 0, before PF solve, Tol: 9.638903e-02 
+  Residual norms for nrs_ solve.
+  0 KSP Residual norm 7.190970950247e-03 
+  1 KSP Residual norm 1.347853257515e-03 
+  2 KSP Residual norm 4.532559877150e-04 
+  3 KSP Residual norm 2.913746016136e-04 
+  4 KSP Residual norm 1.634291034444e-04 
+  5 KSP Residual norm 7.794085477059e-05 
+  6 KSP Residual norm 6.512994360601e-05 
+  7 KSP Residual norm 4.197672279641e-05 
+  8 KSP Residual norm 2.146565270298e-05 
+  9 KSP Residual norm 1.425396909915e-05 
+...
+```
 
 ### GridPACK Python Wrapper (seems to be working)
 TODO
