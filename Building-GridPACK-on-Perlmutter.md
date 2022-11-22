@@ -31,8 +31,18 @@ cd ../../../
 ./b2 install | tee output.txt
 ```
 ### 1. GlobalArrays
-TODO
-
+```
+cd ~/gpbuildpm
+tar xvzf ga-5.8.tar.gz
+cd ga-5.8
+mkdir build_ts_so
+cp ../build_csh_ga build_ts_so/build_csh
+cd build_ts_so
+# Edit build_csh to reflect your home directory
+source build_csh 2>&1 | tee output.txt
+make 2>&1 | tee output-make.txt
+make install 2>&1 | tee output-make.txt
+```
 ### 2. PETSc
 ```
 cd ~/gpbuildpm
@@ -92,7 +102,13 @@ atol=1e-50, rtol=1e-08, stol=1e-08, maxit=50, maxf=10000
 Number of SNmpi serialization random filesystem systemES iterations = 3
 Norm of error 1.49751e-10 Iterations 3
 ```
-
+### GlobalArrays
+```
+make checkprogs
+salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
+make check MPIEXEC="srun -n 2"
+(most tests pass, some fail)
+```
 ### GridPACK (seems to be working)
 TODO
 
