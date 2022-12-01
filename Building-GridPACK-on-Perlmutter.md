@@ -72,8 +72,21 @@ make clean
 make
 make install
 ```
-### 3. GridPACK Python Wrapper
-TODO
+### 3. GridPACK Python Wrapper (note: update for PM)
+```
+cd ~/gpbuildpm/GridPACK/python
+GRIDPACK_DIR=$HOME/gpbuildpm/GridPACK/src/gridpack-install
+export GRIDPACK_DIR
+unset RHEL_OPENMPI_HACK
+rm -rf build/*
+rm -rf *.so
+rm -rf gridpack_hadrec.egg-info/
+python setup.py build
+mkdir $GRIDPACK_DIR/lib/python
+PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
+export PYTHONPATH
+python setup.py install --home="$GRIDPACK_DIR"
+```
 
 ## Tests
 
