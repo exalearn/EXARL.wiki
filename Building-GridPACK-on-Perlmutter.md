@@ -253,6 +253,7 @@ OK
 ### powerGridEnv
 
 Make a new conda environment
+```
 conda create --name gpenvpm --clone base
 conda activate gpenv
 conda install -c conda-forge gym 
@@ -262,6 +263,6 @@ conda install -c pytorch pytorch
 salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
 cd ~/powerGridEnv/src 
 conda activate gpenvpm
-
+```
 
 ## References
