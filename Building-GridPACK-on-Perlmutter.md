@@ -86,7 +86,9 @@ python setup.py build (it gives an error for boost library not found)
 
 Workaround to overcome this error for now is to add the following to the file **`build/temp.linux-x86_64-cpython-39/CMakeCache.txt`** under **`//Dependencies for the target`**
 
-**`-L/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/lib;general;-lboost_mpi;general;-lboost_serialization;general;-lboost_random;general;-lboost_filesystem;general;-lboost_system;`**
+**`-L/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/lib;general;-lboost_mpi;-lboost_serialization;-lboost_random;-lboost_filesystem;-lboost_system;`**
+
+NOTE: Change the lib path to your installation path
 
 ```python setup.py build
 mkdir $GRIDPACK_DIR/lib/python
@@ -180,7 +182,7 @@ Convergence tolerance: 0.000001
 
 ### GridPACK Python Wrapper (seems to be working)
 ```
-salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
+salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
 cd ~/gpbuildpm/GridPACK/python
 
 GRIDPACK_DIR=$HOME/gpbuildpm/GridPACK/src/gridpack-install
@@ -250,7 +252,7 @@ Ran 3 tests in 4.499s
 OK
 ```
  
-### powerGridEnv
+### Install powerGridEnv dependencies
 
 Make a new conda environment
 ```
@@ -259,10 +261,27 @@ conda activate gpenv
 conda install -c conda-forge gym 
 pip install xmltodict ray importlib-metadata tensorflow 
 conda install -c pytorch pytorch
+```
 
+
+### Run EXARL's PARS branch
+
+```
 salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
-cd ~/powerGridEnv/src 
+cd EXARL
+module load cmake gpu python
 conda activate gpenvpm
+export GRIDPACK_DIR=/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install
+export PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.egg:${PYTHONPATH}"
+export PATH=${GRIDPACK_DIR}/bin:$PATH
+export PETSC_DIR=/global/u2/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1
+export PETSC_ARCH=pm
+export GA_DIR="/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/ga-5.8/build_ts_so"
+export RHEL_OPENMPI_HACK=yes
+export PYTHONPATH="$PWD:$PYTHONPATH"
+
+srun -n 1 python exarl/driver/__main__.py --agent PARS-v1 --env Pendulum-v1  --n_episodes 10000  --n_steps 200 --workflow sync_ars --model_type nonlinear --policy_network_size 16 --delta_std 0.1 --decay 1.0 --sgd_step_size 0.018 --num_l 3 --n_delta 4 --n_top 1
+
 ```
 
 ## References
