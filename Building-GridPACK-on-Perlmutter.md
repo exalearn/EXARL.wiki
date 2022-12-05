@@ -72,7 +72,7 @@ make clean
 make
 make install
 ```
-### 3. GridPACK Python Wrapper (note: update for PM)
+### 3. GridPACK Python Wrapper
 ```
 cd ~/gpbuildpm/GridPACK/python
 GRIDPACK_DIR=$HOME/gpbuildpm/GridPACK/src/gridpack-install
@@ -81,7 +81,14 @@ unset RHEL_OPENMPI_HACK
 rm -rf build/*
 rm -rf *.so
 rm -rf gridpack_hadrec.egg-info/
-python setup.py build
+python setup.py build (it gives an error for boost library not found)
+```
+
+Workaround to overcome this error for now is to add the following to the file **`build/temp.linux-x86_64-cpython-39/CMakeCache.txt`** under **`//Dependencies for the target`**
+
+**`-L/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/lib;general;-lboost_mpi;general;-lboost_serialization;general;-lboost_random;general;-lboost_filesystem;general;-lboost_system;`**
+
+```python setup.py build
 mkdir $GRIDPACK_DIR/lib/python
 PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
 export PYTHONPATH
@@ -172,10 +179,89 @@ Convergence tolerance: 0.000001
 ```
 
 ### GridPACK Python Wrapper (seems to be working)
-TODO
+```
+salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
+cd ~/gpbuildpm/GridPACK/python
 
+GRIDPACK_DIR=$HOME/gpbuildpm/GridPACK/src/gridpack-install
+export GRIDPACK_DIR
+PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.egg:${PYTHONPATH}” // add egg’s path to pythonpath 
+export PYTHONPATH
+export PATH=$HOME/gpbuildpm/GridPACK/src/gridpack-install/bin:$PATH
+```
+Output of `srun -n 3 python src/hello.py`:
+```
+srun -n 3 python hello.py 
+hello.py: hello from process 0 of 3
+hello.py: hello from process 1 of 3
+hello.py: hello from process 2 of 3
+
+GridPACK math module configured on 3 processors
+```
+Output of `python setup.py test`:
+
+```
+running test
+WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
+/global/common/software/nersc/pm-2022q3/sw/python/3.9-anaconda-2021.11/lib/python3.9/site-packages/setuptools/installer.py:27: SetuptoolsDeprecationWarning: setuptools.installer is deprecated. Requirements should be satisfied by a PEP 517 installer.
+  warnings.warn(
+running egg_info
+writing gridpack_hadrec.egg-info/PKG-INFO
+writing dependency_links to gridpack_hadrec.egg-info/dependency_links.txt
+writing top-level names to gridpack_hadrec.egg-info/top_level.txt
+reading manifest file 'gridpack_hadrec.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'gridpack_hadrec.egg-info/SOURCES.txt'
+running build_ext
+-- Cray Programming Environment 2.7.16 C
+-- NOTE: LOADEDMODULES changed since initial config!
+-- NOTE: this may cause unexpected build errors.
+-- Cray Programming Environment 2.7.16 CXX
+-- pybind11 v2.4.3
+-- GRIDPACK_HAVE_GOSS: OFF
+-- GRIDPACK_GOSS_LIBRARY: 
+-- Include directories for GridPACK: /global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/include;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/include;/global/u2/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/include;/global/u2/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/include;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/ga-5.8/build_ts_so/include;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/include
+-- Libraries for GridPACK: /global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_powerflow_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_dynamic_simulation_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_dynamic_simulation_full_y_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_kalmands_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_state_estimation_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_hadrec_module.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_ymatrix_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_pfmatrix_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_dsmatrix_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_kdsmatrix_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_sematrix_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_components.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_configuration.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_environment.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_math.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_expression.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_optimum.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_partition.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_timer.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_stream.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_analysis.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/src/gridpack-install/lib/libgridpack_parallel.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/lib/libparmetis.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/lib/libmetis.so;-L/global/u2/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/lib;-lpetsc;-L/global/u2/s/sumathil/PM_powergridenv/gpbuildpm/petsc-3.18.1/pm/lib;-L/opt/cray/pe/mpich/8.1.17/ofi/gnu/9.1/lib;-L/opt/cray/pe/mpich/8.1.17/gtl/lib;-L/opt/cray/pe/libsci/21.08.1.2/GNU/9.1/x86_64/lib;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/lib64/stubs;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/lib64;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/nvvm/lib64;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/extras/CUPTI/lib64;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/extras/Debugger/lib64;-L/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/math_libs/11.7/lib64;-L/global/common/software/nersc/pm-2022q3/sw/darshan/3.4.0/lib;-L/opt/cray/pe/dsmml/0.2.2/dsmml/lib;-L/opt/cray/xpmem/2.4.4-2.3_13.8__gff0e1d9.shasta/lib64;-L/opt/cray/pe/gcc/11.2.0/snos/lib/gcc/x86_64-suse-linux/11.2.0;-L/opt/cray/pe/gcc/11.2.0/snos/lib64;-L/opt/cray/pe/gcc/11.2.0/snos/lib;-lpetsc;-lspqr;-lumfpack;-lklu;-lcholmod;-lbtf;-lccolamd;-lcolamd;-lcamd;-lamd;-lsuitesparseconfig;-lsuperlu;-lsuperlu_dist;-lf2clapack;-lf2cblas;-lparmetis;-lmetis;-lstdc++;-ldl;-lcuda;-ldarshan;-lz;-lmpi_gtl_cuda;-lxpmem;-lgfortran;-lm;-lcupti;-lcudart;-lsci_gnu_82_mpi;-lsci_gnu_82;-lmpifort_gnu_91;-lmpi_gnu_91;-ldsmml;-lgfortran;-lquadmath;-lpthread;-lm;-lgcc_s;-lquadmath;-lstdc++;-ldl;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/ga-5.8/build_ts_so/lib/libga++.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/ga-5.8/build_ts_so/lib/libga.so;/global/homes/s/sumathil/PM_powergridenv/gpbuildpm/ga-5.8/build_ts_so/lib/libarmci.so;-lrt;-ldl;Boost::mpi;Boost::serialization;Boost::random;Boost::filesystem;Boost::system
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /global/u2/s/sumathil/PM_powergridenv/gpbuildpm/GridPACK/python/build/temp.linux-x86_64-cpython-39
+[  0%] Built target parallel_scripts
+Consolidate compiler generated dependencies of target gridpack
+[ 50%] Linking CXX shared module ../../../gridpack.cpython-39-x86_64-linux-gnu.so
+[100%] Built target gridpack
+
+GridPACK math module configured on 1 processors
+hadrec_test (tests.gridpack_test.GridPACKTester) ... ** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+ok
+hello_test (tests.gridpack_test.GridPACKTester) ... ok
+task_test (tests.gridpack_test.GridPACKTester) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.499s
+
+OK
+```
+ 
 ### powerGridEnv
 
-TODO
+Make a new conda environment
+conda create --name gpenvpm --clone base
+conda activate gpenv
+conda install -c conda-forge gym 
+pip install xmltodict ray importlib-metadata tensorflow 
+conda install -c pytorch pytorch
+
+salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
+cd ~/powerGridEnv/src 
+conda activate gpenvpm
+
 
 ## References
