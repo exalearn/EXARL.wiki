@@ -267,7 +267,7 @@ OK
 Make a new conda environment
 ```
 conda create --name gpenvpm --clone base
-conda activate gpenv
+conda activate gpenvpm
 conda install -c conda-forge gym 
 pip install xmltodict ray importlib-metadata tensorflow 
 conda install -c pytorch pytorch
