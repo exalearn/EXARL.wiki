@@ -195,7 +195,8 @@ PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.
 export PYTHONPATH
 export PATH=$HOME/gpbuildpm/GridPACK/src/gridpack-install/bin:$PATH
 ```
-Output of `srun -n 3 python src/hello.py`:
+`hello.py`:
+
 ```
 srun -n 3 python hello.py 
 hello.py: hello from process 0 of 3
@@ -204,9 +205,14 @@ hello.py: hello from process 2 of 3
 
 GridPACK math module configured on 3 processors
 ```
-Output of `python setup.py test`:
+
+`python setup.py test`:
 
 ```
+export BOOST_DIR=$HOME/gpbuildpm
+export LD_LIBRARY_PATH=$BOOST_DIR/lib:$LD_LIBRARY_PATH
+python setup.py test
+
 running test
 WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
 /global/common/software/nersc/pm-2022q3/sw/python/3.9-anaconda-2021.11/lib/python3.9/site-packages/setuptools/installer.py:27: SetuptoolsDeprecationWarning: setuptools.installer is deprecated. Requirements should be satisfied by a PEP 517 installer.
