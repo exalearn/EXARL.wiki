@@ -184,6 +184,9 @@ Convergence tolerance: 0.000001
 ### GridPACK Python Wrapper (seems to be working)
 ```
 salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
+module load gpu
+module load cmake
+module load python
 cd ~/gpbuildpm/GridPACK/python
 
 GRIDPACK_DIR=$HOME/gpbuildpm/GridPACK/src/gridpack-install
