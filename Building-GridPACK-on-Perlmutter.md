@@ -90,7 +90,8 @@ Workaround to overcome this error for now is to add the following to the file **
 
 NOTE: Change the lib path to your installation path
 
-```python setup.py build
+```
+python setup.py build
 mkdir $GRIDPACK_DIR/lib/python
 PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
 export PYTHONPATH
