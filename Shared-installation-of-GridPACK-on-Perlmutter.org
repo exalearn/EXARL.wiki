@@ -24,7 +24,7 @@ export LD_LIBRARY_PATH=/global/common/software/m3363/gpbuildshare/ga/build_ts_so
 cd /global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/python
 python setup.py test
 #+END_EXAMPLE
-After building, output looks something like 
+- After building, output looks something like 
 #+BEGIN_EXAMPLE
 GridPACK math module configured on 1 processors
 (readNetwork) Got to 1
