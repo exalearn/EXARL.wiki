@@ -1,0 +1,23 @@
+- GridPACK with subcommunicator support has been installed at ~/global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm~.
+- The GridPACK Python wrappers have also been build.
+- Here is an example that verifies the Python wrappers are working:
+
+#+BEGIN_EXAMPLE
+$ salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
+$ module load gpu
+$ module load cmake
+$ module load python
+$ module load tensorflow
+$ conda activate exarlpm
+$ export GRIDPACK_DIR=/global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/gridpack-install
+$ export PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
+$ export PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.egg:${PYTHONPATH}"
+$ export PATH=/global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/gridpack-install/bin:$PATH
+$ export BOOST_DIR=/global/common/software/m3363/gpbuildshare
+$ export LD_LIBRARY_PATH=$BOOST_DIR/lib:$LD_LIBRARY_PATH
+$ export PETSC_DIR=/global/common/software/m3363/gpbuildshare/petsc-3.18.1/
+$ export PETSC_ARCH=pm
+$ export LD_LIBRARY_PATH=/global/common/software/m3363/gpbuildshare/ga/build_ts_so/lib:$LD_LIBRARY_PATH
+$ cd /global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/python
+$ python setup.py test
+#+END_EXAMPLE
