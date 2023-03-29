@@ -8,7 +8,6 @@ module load gpu
 module load cmake
 module load python
 module load tensorflow
-conda activate exarlpm
 export GRIDPACK_DIR=/global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/gridpack-install
 export PYTHONPATH="${GRIDPACK_DIR}/lib/python:${PYTHONPATH}"
 export PYTHONPATH="${GRIDPACK_DIR}/lib/python/gridpack_hadrec-0.0.1-py3.9-linux-x86_64.egg:${PYTHONPATH}"
