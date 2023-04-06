@@ -270,7 +270,7 @@ conda create --name gpenvpm --clone base
 conda activate gpenvpm
 conda install -c conda-forge gym 
 pip install xmltodict ray importlib-metadata tensorflow 
-conda install -c pytorch pytorch
+pip3 install torch
 ```
 
 
