@@ -68,7 +68,8 @@ Convergence tolerance: 0.000001
   4 KSP Residual norm 1.634291034444e-04
 ...
 ```
-
+### Test python wrapper
+```
 cd $GRIDPACK_DIR/../../python/src
 srun -n 3 python hello.py
 
@@ -77,14 +78,18 @@ hello.py: hello from process 1 of 3
 hello.py: hello from process 2 of 3
 
 GridPACK math module configured on 3 processors
-
+```
+Further python wrapper tests:
+```
  srun python hello_comm.py 
 hello_comm.py: hello from process 13 of 32, color 1
 hello_comm.py: hello from process 23 of 32, color 0
 hello_comm.py: hello from process 24 of 32, color 0
 hello_comm.py: hello from process 27 of 32, color 0
 ...
+```
 
+```
 cp  $GRIDPACK_DIR/../../python/src/tests ~
 cd ~/tests
 srun -n 1 python  $GRIDPACK_DIR/../../python/src/hadrec.py input_tamu500_step005.xml &> test2.txt
@@ -97,7 +102,9 @@ UEL=1.000000,VOS=1.000000,Tr=0.000000,Vimax=999.000000,Vimin=-999.000000,Tc=0.51
 []
 [7, 262, 265, 232, 9, 82, 127, 389, 438, 497]
 ----------gridpack test finished-----------------
-
+```
+The above doesn't work with 2 tasks:
+```
  srun -n 2 python  $GRIDPACK_DIR/../../python/src/hadrec.py input_tamu500_step005.xml &> test2.txt
 [0]PETSC ERROR: --------------------- Error Message --------------------------------------------------------------
 [0]PETSC ERROR: See https://petsc.org/release/overview/linear_solve_table/ for possible LU and Cholesky solvers
@@ -113,8 +120,9 @@ UEL=1.000000,VOS=1.000000,Tr=0.000000,Vimax=999.000000,Vimin=-999.000000,Tc=0.51
 [0]PETSC ERROR: #5 KSPSolve_Private() at /global/common/software/m3363/gpbuildshare/petsc-3.18.1/src/ksp/ksp/interface/itfunc.c:825
 [0]PETSC ERROR: #6 KSPSolve() at /global/common/software/m3363/gpbuildshare/petsc-3.18.1/src/ksp/ksp/interface/itfunc.c:1071
 [0]PETSC ERROR: #7 p_resolveImpl() at /global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/math/petsc/petsc_linear_solver_implementation.hpp:150
-
-
+```
+Test ARS:
+```
 cd ~/powerGridEnv/src
 python test_gridpack_env_39bus.py
 
@@ -136,3 +144,4 @@ IN this cond
 IN this cond
 dsf_app_module.cpp:: Missing generators on at least one processor
 
+```
