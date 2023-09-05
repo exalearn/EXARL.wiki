@@ -121,7 +121,7 @@ The above doesn't work with 2 tasks:
 [0]PETSC ERROR: #6 KSPSolve() at /global/common/software/m3363/gpbuildshare/petsc-3.18.1/src/ksp/ksp/interface/itfunc.c:1071
 [0]PETSC ERROR: #7 p_resolveImpl() at /global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/math/petsc/petsc_linear_solver_implementation.hpp:150
 ```
-Test ARS:
+### Test ARS:
 ```
 cd ~/powerGridEnv/src
 python test_gridpack_env_39bus.py
