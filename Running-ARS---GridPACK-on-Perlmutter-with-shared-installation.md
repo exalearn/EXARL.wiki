@@ -129,40 +129,13 @@ python test_gridpack_env_39bus.py
 
 Output:
 ```
-[(0, 0, 1.0, 0.1), (0, 1, 1.0, 0.1), (0, 2, 1.0, 0.1), (0, 3, 1.0, 0.1), (0, 4, 1.0, 0.1), (0, 5, 1.0, 0.1), (0, 6, 1.0, 0.1), (0, 7, 1.0, 0.1), (0, 8, 1.0, 0.1)]
------------------root path of the rlgc: /global/u2/t/tflynn/powerGridEnv
-!!!!!!!!!-----------------start the env
 
-GridPACK math module configured on 1 processors
-** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
-IN this cond
-IN this cond
-IN this cond
-IN this cond
-IN this cond
-IN this cond
-IN this cond
-
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
------one episode testing finished without AI-provided actions, total steps: 61 total reward:  -60786.18944545361
-------------------- Episode total reward with AI provided actions:  -60786.18944545361
-Fault tuple is  (0, 0, 1.0, 0.08)
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
- in THISS cond
-/global/homes/t/tflynn/.local/perlmutter/tensorflow2.9.0/lib/python3.9/site-packages/gym/spaces/box.py:227: UserWarning: WARN: Casting input x to numpy array.
-  logger.warn("Casting input x to numpy array.")
------one episode testing finished without any load shedding, total steps: 61 total reward:  -63293.90820762723
-------------------- Episode total reward without any action:  -63293.90820762723
---------- GridPACK HADREC APP MODULE deallocated ----------
-!!!!!!!!!-----------------finished gridpack env testing
-...
+```
+300 bus example:
+```
+cd  /global/common/software/m3363/gpbuildshare/powerGridEnv/src/
+python test_gridpack_env_300bus.py
+```
+Output:
+```
 ```
