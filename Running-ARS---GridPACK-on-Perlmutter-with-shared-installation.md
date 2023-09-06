@@ -1,6 +1,7 @@
 Allocate a compute node and set up environment variables:
 
 ```
+salloc -C cpu --qos debug -N 1 -t 30 -c 4  -A m3363
 module load gpu
 module load cmake
 module load python
