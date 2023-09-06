@@ -130,7 +130,17 @@ python test_gridpack_env_39bus.py
 
 Output:
 ```
+[(0, 0, 1.0, 0.1), (0, 1, 1.0, 0.1), (0, 2, 1.0, 0.1), (0, 3, 1.0, 0.1), (0, 4, 1.0, 0.1), (0, 5, 1.0, 0.1), (0, 6, 1.0, 0.1), (0, 7, 1.0, 0.1), (0, 8, 1.0, 0.1)]
+-----------------root path of the rlgc: /global/common/software/m3363/gpbuildshare/powerGridEnv
+!!!!!!!!!-----------------start the env
 
+GridPACK math module configured on 1 processors
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+(7,)
+/global/homes/t/tflynn/.local/perlmutter/tensorflow2.9.0/lib/python3.9/site-packages/gym/spaces/box.py:227: UserWarning: WARN: Casting input x to numpy array.
+  logger.warn("Casting input x to numpy array.")
+------------------- Total steps: 50, Episode total reward without any load shedding actions:  -6436.898122330249
 ```
 300 bus example:
 ```
