@@ -122,7 +122,7 @@ The above doesn't work with 2 tasks:
 [0]PETSC ERROR: #6 KSPSolve() at /global/common/software/m3363/gpbuildshare/petsc-3.18.1/src/ksp/ksp/interface/itfunc.c:1071
 [0]PETSC ERROR: #7 p_resolveImpl() at /global/common/software/m3363/gpbuildshare/GridPACK-feature-init-comm/src/math/petsc/petsc_linear_solver_implementation.hpp:150
 ```
-### Test ARS:
+### Test powergrid environment (no RL):
 ```
 cd  /global/common/software/m3363/gpbuildshare/powerGridEnv/src/
 python test_gridpack_env_39bus.py
@@ -188,4 +188,31 @@ Fault tuple is  (0, 0, 1.0, 0.08)
 ------------------- Episode total reward without any action:  -63293.90820762723
 --------- GridPACK HADREC APP MODULE deallocated ----------
 !!!!!!!!!-----------------finished gridpack env testing
+```
+
+### Test ARS
+```
+cd ~ # We cannot run from `gpbuildshare` on the node, as the filesystem is mounted read-only on compute nodes.
+srun --ntasks-per-node 1 python ars_rand_faultandpf_cases_LSTM_gridpack_general.py --cores 1 --n_iter 40
+```
+Currently, we get an error:
+```
+ /global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py:17: DeprecationWarning: The parser module is deprecated and will be removed in future versions of Python
+  import sys, os, time, parser, math
+2023-09-12 14:41:03,354 INFO worker.py:1538 -- Started a local Ray instance.
+-----------------root path of the rlgc: /global/u2/t
+Logging data to outputs_training/ars_39_bussys_1_pf_5_faultbus_1_dur_lstm_gridpack_v0/log.txt
+Creating deltas table.
+Created deltas table.
+Initializing multidirection workers.
+Traceback (most recent call last):
+  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 859, in <module>
+    run_ars(params)
+  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 732, in run_ars
+    ARS = ARSLearner(policy_params=policy_params,
+  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 439, in __init__
+    self.repeat = num_deltas // self.num_workers
+ZeroDivisionError: integer division or modulo by zero
+srun: error: nid006397: task 0: Exited with exit code 1
+srun: Terminating StepId=15516837.0
 ```
