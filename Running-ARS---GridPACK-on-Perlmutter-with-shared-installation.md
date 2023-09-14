@@ -193,26 +193,49 @@ Fault tuple is  (0, 0, 1.0, 0.08)
 ### Test ARS
 ```
 cd ~ # We cannot run from `gpbuildshare` on the node, as the filesystem is mounted read-only on compute nodes.
-srun --ntasks-per-node 1 python ars_rand_faultandpf_cases_LSTM_gridpack_general.py --cores 1 --n_iter 40
+# note that in the below command, it is important that the default number of cores is more than 5.
+srun --ntasks-per-node 1 python /global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py --cores 8 --n_iter 40 
 ```
-Currently, we get an error:
+Output:
 ```
- /global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py:17: DeprecationWarning: The parser module is deprecated and will be removed in future versions of Python
+/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py:17: DeprecationWarning: The parser module is deprecated and will be removed in future versions of Python
   import sys, os, time, parser, math
-2023-09-12 14:41:03,354 INFO worker.py:1538 -- Started a local Ray instance.
------------------root path of the rlgc: /global/u2/t
-Logging data to outputs_training/ars_39_bussys_1_pf_5_faultbus_1_dur_lstm_gridpack_v0/log.txt
+2023-09-14 08:33:12,484 INFO worker.py:1538 -- Started a local Ray instance.
+-----------------root path of the rlgc: /global/u2/t/tflynn
+Logging data to outputs_training/ars_39_bussys_1_pf_5_faultbus_1_dur_lstm_gridpack_v2/log.txt
 Creating deltas table.
 Created deltas table.
 Initializing multidirection workers.
-Traceback (most recent call last):
-  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 859, in <module>
-    run_ars(params)
-  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 732, in run_ars
-    ARS = ARSLearner(policy_params=policy_params,
-  File "/global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general.py", line 439, in __init__
-    self.repeat = num_deltas // self.num_workers
-ZeroDivisionError: integer division or modulo by zero
-srun: error: nid006397: task 0: Exited with exit code 1
-srun: Terminating StepId=15516837.0
+
+------------!!!! workers allocation: 
+
+------------!!!! total cores: 8  , total directions: 32 ,  onedirection_numofcasestorun:  5
+------------!!!! num_workers: 1 ,  repeat:  32 , remain: 0
+
+------------!!!!  
+
+Initializing policy.
+Initializing optimizer.
+Initialization of ARS complete.
+Total Time Initialize ARS: 5.36170220375061
+select_faultbuses_id:   [4 2 3 1 0]
+select_pfcases_id:   [0]
+select_fault_cases_tuples:   [(0, 4, 1.0, 0.08), (0, 2, 1.0, 0.08), (0, 3, 1.0, 0.08), (0, 1, 1.0, 0.08), (0, 0, 1.0, 0.08)]
+(SingleRolloutSlaver pid=1801399) 
+(SingleRolloutSlaver pid=1801399) GridPACK math module configured on 1 processors
+(SingleRolloutSlaver pid=1801399) ** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+(SingleRolloutSlaver pid=1801489) 
+(SingleRolloutSlaver pid=1801489) GridPACK math module configured on 1 processors
+(SingleRolloutSlaver pid=1801489) ** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+(SingleRolloutSlaver pid=1801552) 
+(SingleRolloutSlaver pid=1801552) GridPACK math module configured on 1 processors
+(SingleRolloutSlaver pid=1801552) ** PETSc DEPRECATION WARNING ** : the option -pc_factor_mat_solver_package is deprecated as of version 3.9 and will be removed in a future release. Please use the option -pc_factor_mat_solver_type instead. (Silence this warning with -options_suppress_deprecated_warnings)
+(SingleRolloutSlaver pid=1801489) IN this cond
+(SingleRolloutSlaver pid=1801489) IN this cond
+(SingleRolloutSlaver pid=1801489) IN this cond
+(SingleRolloutSlaver pid=1801489) IN this cond
+(SingleRolloutSlaver pid=1801489) IN this cond
+(SingleRolloutSlaver pid=1801489) IN this cond
+...
 ```
+
