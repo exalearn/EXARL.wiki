@@ -1,3 +1,4 @@
+### Environment set up
 Allocate a compute node and set up environment variables:
 
 ```
