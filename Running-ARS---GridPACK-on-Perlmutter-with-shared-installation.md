@@ -191,7 +191,7 @@ Fault tuple is  (0, 0, 1.0, 0.08)
 !!!!!!!!!-----------------finished gridpack env testing
 ```
 
-### Test ARS
+### Test ARS (39 bus)
 ```
 cd ~ # We cannot run from `gpbuildshare` on the node, as the filesystem is mounted read-only on compute nodes.
 # note that in the below command, it is important that the default number of cores is more than 5.
@@ -240,3 +240,14 @@ select_fault_cases_tuples:   [(0, 4, 1.0, 0.08), (0, 2, 1.0, 0.08), (0, 3, 1.0, 
 ...
 ```
 
+
+### Test ARS (300 bus)
+```
+cd ~ # We cannot run from `gpbuildshare` on the node, as the filesystem is mounted read-only on compute nodes.
+# note that in the below command, it is important that the default number of cores is more than 5.
+srun --ntasks-per-node 1 python /global/common/software/m3363/gpbuildshare/powerGridEnv/src/ars_rand_faultandpf_cases_LSTM_gridpack_general_300.py --cores 8 --n_iter 40 
+```
+Output:
+```
+
+```
