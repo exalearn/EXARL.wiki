@@ -266,6 +266,7 @@ OK
 
 Make a new conda environment -- Runs only on a single node with mpirun for async workflow (not srun)
 ```
+module load python
 conda create --name gpenvpm --clone base
 conda activate gpenvpm
 conda install -c conda-forge gym 
