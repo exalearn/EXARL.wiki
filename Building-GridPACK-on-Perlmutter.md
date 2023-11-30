@@ -264,7 +264,7 @@ OK
  
 ### Install powerGridEnv dependencies
 
-Make a new conda environment
+Make a new conda environment -- Runs only on a single node with mpirun for async workflow (not srun)
 ```
 conda create --name gpenvpm --clone base
 conda activate gpenvpm
