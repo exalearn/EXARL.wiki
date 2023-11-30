@@ -264,7 +264,7 @@ OK
  
 ### Install powerGridEnv dependencies
 
-Make a new conda environment -- Runs only on a single node with mpirun for async workflow (not srun)
+Make a new conda environment -- Runs only on a single node with mpirun for async workflow (not srun). If run with srun, it won't train and exit immediately.
 ```
 module load python
 conda create --name gpenvpm --clone base
@@ -275,9 +275,24 @@ pip3 install torch
 ```
 
 
+### Install powerGridEnv dependencies with multi-node
+
+Make a new conda environment with srun (multi-rank and multi-node) using async workflow.
+```
+module load python
+module load tensorflow
+conda create --name gpenvpm --clone base
+conda activate gpenvpm
+conda install -c conda-forge gym 
+pip install xmltodict ray importlib-metadata 
+pip3 install torch
+```
+
 ### Run EXARL's PARS branch
 
 ```
+git clone --recurse-submodules --branch PARS_300bus --single-branch https://github.com/exalearn/EXARL.git
+
 salloc -C gpu --qos debug -N 1 -t 30 -c 4  -A m3363
 cd EXARL
 module load cmake gpu python
